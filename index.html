@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utsav | Premium Event Celebrations</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="wedding">
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <h1 class="loader-logo">Utsav ✨</h1>
+            <p>Preparing Royal Elegance...</p>
+            <div class="progress-bar"><div class="progress"></div></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-indian-meditation-408.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Utsav<span>.</span></a>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#about">Our Story</a>
+            </div>
+            <div class="nav-controls">
+                <!-- Theme Switcher (Innovation Zone) -->
+                <div class="theme-switcher">
+                    <select id="festivalMode">
+                        <option value="wedding">💍 Wedding Mode</option>
+                        <option value="diwali">🪔 Diwali Mode</option>
+                        <option value="birthday">🎂 Birthday Mode</option>
+                    </select>
+                </div>
+                <button id="music-btn" title="Toggle Music"><i class="fas fa-music"></i></button>
+                <button id="dark-mode-btn" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+                <button class="btn-primary" onclick="location.href='#booking'">Book Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-bg" id="hero-img"></div>
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1200">Where Every Celebration Becomes a Royal Memory ✨</h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1200">From Birthdays to Big Fat Indian Weddings, experience elite décor that leaves a lasting impression.</p>
+            <div class="hero-actions" data-aos="fade-up" data-aos-delay="600" data-aos-duration="1200">
+                <a href="#booking" class="btn-royal glow-btn">Reserve Your Date</a>
+                <a href="#gallery" class="btn-outline"><i class="fas fa-play-circle"></i> View Portfolio</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">Our Expertise.</h2>
+            <p class="section-subtitle">Crafting unique experiences for every milestone.</p>
+        </div>
+        <div class="services-grid container">
+            <div class="service-card tilt-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="icon">💍</div>
+                <h3>Grand Weddings</h3>
+                <p>Complete royal decorations inspired by Indian heritage.</p>
+                <button class="learn-more">Explore <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="service-card tilt-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="icon">🌿</div>
+                <h3>Mehendi & Sangeet</h3>
+                <p>Vibrant, colorful, and energetic backdrops.</p>
+                <button class="learn-more">Explore <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="service-card tilt-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="icon">🌼</div>
+                <h3>Haldi Ceremony</h3>
+                <p>Yellow and marigold themed subtle yet striking setups.</p>
+                <button class="learn-more">Explore <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="service-card tilt-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="icon">🎂</div>
+                <h3>Luxury Birthdays</h3>
+                <p>Thematic decoration for a magical memory.</p>
+                <button class="learn-more">Explore <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="service-card tilt-card" data-aos="zoom-in" data-aos-delay="500">
+                <div class="icon">❤️</div>
+                <h3>Corporate Galas</h3>
+                <p>Professional, sleek and modern event structures.</p>
+                <button class="learn-more">Explore <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="service-card tilt-card" data-aos="zoom-in" data-aos-delay="600">
+                <div class="icon">✨</div>
+                <h3>Anniversaries</h3>
+                <p>Intimate or grand celebrations of eternal love.</p>
+                <button class="learn-more">Explore <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="section bg-light">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">Visual Excellence.</h2>
+            <p class="section-subtitle">Glimpses of our majestic setups.</p>
+        </div>
+        <div class="container">
+            <div class="gallery-filters" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="wedding">Wedding</button>
+                <button class="filter-btn" data-filter="modern">Modern</button>
+                <button class="filter-btn" data-filter="luxury">Luxury</button>
+            </div>
+            <div class="gallery-masonry" data-aos="fade-up" data-aos-delay="200">
+                <!-- Using realistic unsplash urls with parameters to return different images -->
+                <div class="gallery-item wedding luxury"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=500" alt="Wedding"><div class="overlay"><h4>Royal Mandap</h4></div></div>
+                <div class="gallery-item modern"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=500" alt="Modern"><div class="overlay"><h4>Modern Reception</h4></div></div>
+                <div class="gallery-item wedding"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=500" alt="Wedding"><div class="overlay"><h4>Floral Setup</h4></div></div>
+                <div class="gallery-item luxury"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=500" alt="Luxury"><div class="overlay"><h4>Luxury Table Decor</h4></div></div>
+                <div class="gallery-item modern wedding"><img src="https://images.unsplash.com/photo-1542152865-b77826d52eed?q=80&w=500" alt="Lighting"><div class="overlay"><h4>Lighting Elegance</h4></div></div>
+                <div class="gallery-item luxury"><img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?q=80&w=500" alt="Luxury Event"><div class="overlay"><h4>Grand Entrance</h4></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing System -->
+    <section id="pricing" class="section">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">Transparent Luxury.</h2>
+            <p class="section-subtitle">Choose the package that crowns your event.</p>
+        </div>
+        <div class="pricing-deck container">
+            <!-- Basic Plan -->
+            <div class="pricing-card" data-aos="fade-right">
+                <h4 class="plan-name">Classic</h4>
+                <div class="plan-price"><h5>₹19,999<span>/event</span></h5></div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check-circle"></i> Simple Floral Stages</li>
+                    <li><i class="fas fa-check-circle"></i> Standard Sitting Arraangement</li>
+                    <li><i class="fas fa-check-circle"></i> Ambient Lighting</li>
+                    <li><i class="fas fa-check-circle"></i> Photography Backdrop</li>
+                    <li class="muted"><i class="fas fa-times-circle"></i> Interactive Props</li>
+                </ul>
+                <button class="btn-outline full-w">Select Plan</button>
+            </div>
+            <!-- Popular Plan -->
+            <div class="pricing-card premium glow-card" data-aos="zoom-in">
+                <div class="badge">Most Popular</div>
+                <h4 class="plan-name">Royal</h4>
+                <div class="plan-price"><h5>₹49,999<span>/event</span></h5></div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check-circle"></i> Grand Mandap & Entrances</li>
+                    <li><i class="fas fa-check-circle"></i> Premium Floral Assortments</li>
+                    <li><i class="fas fa-check-circle"></i> Intelligent Lighting Controls</li>
+                    <li><i class="fas fa-check-circle"></i> Premium Photography Backdrops</li>
+                    <li><i class="fas fa-check-circle"></i> Fog and Pyrotechnics</li>
+                </ul>
+                <button class="btn-royal full-w">Select Plan</button>
+            </div>
+            <!-- Elite Plan -->
+            <div class="pricing-card" data-aos="fade-left">
+                <h4 class="plan-name">Imperial</h4>
+                <div class="plan-price"><h5>₹99,999+<span>/event</span></h5></div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check-circle"></i> Tailor-made Theme Customization</li>
+                    <li><i class="fas fa-check-circle"></i> Imported Excoitic Flora</li>
+                    <li><i class="fas fa-check-circle"></i> High-End Audio/Visuals</li>
+                    <li><i class="fas fa-check-circle"></i> Celebrity-grade Stage Design</li>
+                    <li><i class="fas fa-check-circle"></i> VR Event Walkthrough prior to setup</li>
+                </ul>
+                <button class="btn-outline full-w">Select Plan</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Booking System -->
+    <section id="booking" class="section bg-light booking-section" style="position:relative;">
+        <div class="container booking-container">
+            <div class="booking-content" data-aos="fade-right">
+                <h2>Design Your Dream.</h2>
+                <p>Check availability and kickstart the journey towards an unforgettable experience.</p>
+                <div class="contact-info-list" style="margin-top:2rem;">
+                    <p><i class="fas fa-phone-alt"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> hello@utsavdecor.in</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Connaught Place, New Delhi</p>
+                </div>
+            </div>
+            <div class="booking-form-wrapper glass-panel" data-aos="fade-left">
+                <form id="bookingForm" class="booking-form">
+                    <div class="input-group row">
+                        <div class="input-field">
+                            <label>Full Name</label>
+                            <input type="text" id="name" required placeholder="e.g. Rahul Sharma">
+                        </div>
+                        <div class="input-field">
+                            <label>Phone Number</label>
+                            <input type="tel" id="phone" required placeholder="+91">
+                        </div>
+                    </div>
+                    <div class="input-group row">
+                        <div class="input-field">
+                            <label>Event City</label>
+                            <input type="text" id="city" required placeholder="New Delhi">
+                        </div>
+                        <div class="input-field">
+                            <label>Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                    </div>
+                    <div class="input-field">
+                        <label>Event Type</label>
+                        <select id="eventType" required>
+                            <option value="">Select an option</option>
+                            <option value="wedding">Wedding / Reception</option>
+                            <option value="pre-wedding">Haldi / Mehendi</option>
+                            <option value="birthday">Birthday Party</option>
+                            <option value="corporate">Corporate Event</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions" style="margin-top: 1.5rem;">
+                       <button type="submit" class="btn-royal w-full" id="submitBtn">
+                           <span class="btn-text">Check Availability & Book</span>
+                           <i class="fas fa-spinner fa-spin hidden" id="spinner"></i>
+                       </button>
+                    </div>
+                    <div class="success-message hidden" id="successMsg">
+                        <i class="fas fa-check-circle"></i> Booking Request Sent Successfully! Initiating WhatsApp chat...
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Testimonials -->
+    <section id="testimonials" class="section">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">Words of Love.</h2>
+            <p class="section-subtitle">Real experiences from our royal families.</p>
+        </div>
+        <div class="testimonials-slider container" data-aos="zoom-in">
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Utsav truly transformed our wedding into a magical wonderland. The floral mandap was breathtaking, and the lighting gave the entire venue a divine aura."</p>
+                <div class="client-info">
+                    <div class="avatar"><img src="https://i.pravatar.cc/100?img=1" alt="Ananya"></div>
+                    <div class="client-details">
+                        <h5>Ananya & Rohan</h5>
+                        <span>Jaipur, Rajasthan</span>
+                    </div>
+                </div>
+            </div>
+            <!-- More easily handled via smooth scroll or just grid since this is html -->
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"The Diwali decor in our corporate office looked surreal. The blend of traditional marigolds and modern smart lights impressed everyone."</p>
+                <div class="client-info">
+                    <div class="avatar"><img src="https://i.pravatar.cc/100?img=33" alt="Vikram"></div>
+                    <div class="client-details">
+                        <h5>Vikram Singh</h5>
+                        <span>Mumbai, Maharashtra</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h2>Utsav<span>.</span></h2>
+                <p>Bringing royal festivity and modern elegance to your most cherished moments.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#services">Services</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#pricing">Packages</a>
+                <a href="#booking">Bookings</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Newsletter</h4>
+                <p>Get tips for your next big event.</p>
+                <div class="newsletter-box">
+                    <input type="email" placeholder="Your Email">
+                    <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Utsav Event Decorations. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- GSAP & Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
