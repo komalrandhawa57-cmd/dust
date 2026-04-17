@@ -1,335 +1,2667 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Utsav | Premium Event Celebrations</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- AOS CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CleanSphere AI – Smart Waste Intelligence & City Control System</title>
+<meta name="description" content="Government-level smart city waste management platform with real-time truck tracking, AI garbage detection, and automated police reporting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+/* ============================================================
+   GLOBAL DESIGN SYSTEM
+   ============================================================ */
+:root {
+  --bg-primary: #020d18;
+  --bg-secondary: #041425;
+  --bg-card: rgba(6, 28, 50, 0.75);
+  --bg-glass: rgba(10, 40, 70, 0.45);
+  --neon-green: #00ff88;
+  --neon-blue: #00c8ff;
+  --neon-cyan: #0ff;
+  --neon-purple: #a855f7;
+  --neon-red: #ff3366;
+  --neon-yellow: #ffcc00;
+  --neon-orange: #ff8c00;
+  --text-primary: #e2f0ff;
+  --text-secondary: #7eb8d4;
+  --text-dim: #3a6080;
+  --border-glass: rgba(0, 200, 255, 0.15);
+  --border-glow: rgba(0, 255, 136, 0.3);
+  --shadow-neon-green: 0 0 20px rgba(0,255,136,0.4), 0 0 60px rgba(0,255,136,0.15);
+  --shadow-neon-blue: 0 0 20px rgba(0,200,255,0.4), 0 0 60px rgba(0,200,255,0.15);
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.5);
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 3px; }
+
+/* ============================================================
+   SPLASH SCREEN
+   ============================================================ */
+#splash-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: radial-gradient(ellipse at center, #021a30 0%, #010a14 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+#splash-screen.fade-out { opacity: 0; transform: scale(1.05); pointer-events: none; }
+
+.splash-globe {
+  font-size: 80px; animation: globePulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(0,255,136,0.8));
+}
+@keyframes globePulse {
+  0%,100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 30px rgba(0,255,136,0.8)); }
+  50% { transform: scale(1.1) rotate(5deg); filter: drop-shadow(0 0 50px rgba(0,200,255,0.9)); }
+}
+.splash-title {
+  font-family: 'Orbitron', sans-serif; font-size: clamp(24px, 4vw, 48px); font-weight: 900;
+  background: linear-gradient(135deg, #00ff88, #00c8ff, #a855f7);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  text-align: center; margin: 20px 0 8px; letter-spacing: 2px;
+  animation: titleGlow 1.5s ease-in-out infinite alternate;
+}
+@keyframes titleGlow {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.3) drop-shadow(0 0 20px rgba(0,255,136,0.5)); }
+}
+.splash-subtitle {
+  font-size: 14px; color: var(--text-secondary); letter-spacing: 4px; text-transform: uppercase;
+  animation: fadeInUp 1s ease 0.5s both;
+}
+@keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+.splash-enter-btn {
+  margin-top: 40px; padding: 16px 48px;
+  background: linear-gradient(135deg, rgba(0,255,136,0.15), rgba(0,200,255,0.15));
+  border: 2px solid var(--neon-green); border-radius: 50px;
+  color: var(--neon-green); font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700;
+  letter-spacing: 3px; cursor: pointer; transition: all 0.3s ease;
+  box-shadow: var(--shadow-neon-green);
+  animation: fadeInUp 1s ease 1s both;
+}
+.splash-enter-btn:hover {
+  background: rgba(0,255,136,0.25); transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(0,255,136,0.6);
+}
+
+.splash-bg-grid {
+  position: absolute; inset: 0; z-index: -1;
+  background-image: linear-gradient(rgba(0,200,255,0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0,200,255,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridMove 20s linear infinite;
+}
+@keyframes gridMove { from { transform: translateY(0); } to { transform: translateY(60px); } }
+
+/* ============================================================
+   INIT SCREEN
+   ============================================================ */
+#init-screen {
+  position: fixed; inset: 0; z-index: 9998;
+  background: radial-gradient(ellipse at center, #021a30 0%, #010a14 100%);
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity 0.8s ease;
+}
+#init-screen.active { display: flex; }
+#init-screen.fade-out { opacity: 0; pointer-events: none; }
+
+.init-header { text-align: center; margin-bottom: 40px; }
+.init-header h1 {
+  font-family: 'Orbitron', sans-serif; font-size: clamp(20px, 3vw, 36px); font-weight: 800;
+  background: linear-gradient(135deg, #00ff88, #00c8ff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.init-header p { color: var(--text-secondary); font-size: 13px; letter-spacing: 3px; margin-top: 8px; }
+
+.init-terminal {
+  width: 90%; max-width: 600px;
+  background: rgba(0,0,0,0.6); border: 1px solid rgba(0,255,136,0.2);
+  border-radius: var(--radius-lg); padding: 24px; backdrop-filter: blur(10px);
+}
+.terminal-header {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 16px; padding-bottom: 12px;
+  border-bottom: 1px solid rgba(0,255,136,0.1);
+}
+.terminal-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+}
+.terminal-dot:nth-child(1) { background: #ff5f57; }
+.terminal-dot:nth-child(2) { background: #ffbd2e; }
+.terminal-dot:nth-child(3) { background: #28c840; }
+.terminal-title { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-dim); margin-left: auto; }
+
+.log-line {
+  font-family: 'JetBrains Mono', monospace; font-size: 13px;
+  color: var(--neon-green); margin-bottom: 8px;
+  opacity: 0; animation: logAppear 0.5s ease forwards;
+  display: flex; align-items: center; gap: 8px;
+}
+.log-line .log-icon { font-size: 16px; }
+.log-line .log-text { color: var(--text-secondary); }
+.log-line .log-status { color: var(--neon-green); margin-left: auto; }
+@keyframes logAppear { from { opacity:0; transform:translateX(-10px); } to { opacity:1; transform:translateX(0); } }
+
+.init-progress-wrap { width: 90%; max-width: 600px; margin-top: 24px; }
+.init-progress-label {
+  display: flex; justify-content: space-between; font-size: 12px;
+  color: var(--text-secondary); margin-bottom: 8px; font-family: 'JetBrains Mono', monospace;
+}
+.init-progress-bar {
+  height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden;
+  box-shadow: 0 0 10px rgba(0,255,136,0.2);
+}
+.init-progress-fill {
+  height: 100%; width: 0%; background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+  border-radius: 3px; transition: width 0.5s ease;
+  box-shadow: 0 0 12px rgba(0,255,136,0.6);
+}
+
+.init-success {
+  margin-top: 24px; display: none; gap: 20px; flex-wrap: wrap; justify-content: center;
+}
+.init-success.show { display: flex; animation: fadeInUp 0.5s ease; }
+.success-badge {
+  display: flex; align-items: center; gap: 8px; padding: 10px 20px;
+  background: rgba(0,255,136,0.1); border: 1px solid var(--neon-green);
+  border-radius: 50px; font-size: 13px; color: var(--neon-green);
+  font-family: 'Orbitron', sans-serif; font-size: 11px;
+  box-shadow: var(--shadow-neon-green);
+}
+
+/* ============================================================
+   MAIN APP LAYOUT
+   ============================================================ */
+#app {
+  display: none; min-height: 100vh;
+}
+#app.active { display: block; animation: appReveal 0.8s ease; }
+@keyframes appReveal { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+
+/* Sidebar */
+.sidebar {
+  position: fixed; left: 0; top: 0; bottom: 0; width: 72px;
+  background: rgba(2, 20, 38, 0.95); border-right: 1px solid var(--border-glass);
+  backdrop-filter: blur(20px); z-index: 1000;
+  display: flex; flex-direction: column; align-items: center; padding: 16px 0;
+  transition: width 0.3s cubic-bezier(0.4,0,0.2,1);
+  overflow: hidden;
+}
+.sidebar:hover { width: 220px; }
+.sidebar-logo {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 24px; flex-shrink: 0;
+  box-shadow: var(--shadow-neon-green);
+}
+.sidebar-divider { width: 80%; height: 1px; background: var(--border-glass); margin: 8px 0; flex-shrink: 0; }
+
+.nav-item {
+  width: 100%; display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; cursor: pointer; border-radius: var(--radius-md);
+  margin: 2px 6px; transition: all 0.2s ease; position: relative; white-space: nowrap;
+  border: 1px solid transparent; color: var(--text-dim);
+  font-size: 13px; font-weight: 500; text-decoration: none;
+  min-width: 0;
+}
+.nav-item:hover, .nav-item.active {
+  background: rgba(0,200,255,0.1); color: var(--neon-blue);
+  border-color: rgba(0,200,255,0.2);
+  box-shadow: 0 0 15px rgba(0,200,255,0.1);
+}
+.nav-item.active { color: var(--neon-green); border-color: rgba(0,255,136,0.2); background: rgba(0,255,136,0.08); }
+.nav-icon { font-size: 20px; flex-shrink: 0; min-width: 20px; }
+.nav-label { opacity: 0; transition: opacity 0.2s ease 0.1s; overflow: hidden; }
+.sidebar:hover .nav-label { opacity: 1; }
+
+.nav-badge {
+  margin-left: auto; background: var(--neon-red); color: #fff;
+  border-radius: 10px; padding: 2px 6px; font-size: 10px; font-weight: 700;
+  opacity: 0; transition: opacity 0.2s ease 0.1s;
+}
+.sidebar:hover .nav-badge { opacity: 1; }
+
+/* Top bar */
+.topbar {
+  position: fixed; left: 72px; right: 0; top: 0; height: 60px;
+  background: rgba(2, 20, 38, 0.9); border-bottom: 1px solid var(--border-glass);
+  backdrop-filter: blur(20px); z-index: 999;
+  display: flex; align-items: center; padding: 0 24px; gap: 16px;
+}
+.topbar-title {
+  font-family: 'Orbitron', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--neon-green); letter-spacing: 1px;
+}
+.topbar-status {
+  display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--neon-green);
+  font-family: 'JetBrains Mono', monospace;
+}
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--neon-green); animation: blink 1.5s infinite; }
+@keyframes blink { 0%,100% { opacity:1; box-shadow: 0 0 6px var(--neon-green); } 50% { opacity:0.3; box-shadow: none; } }
+
+.topbar-time {
+  font-family: 'Orbitron', sans-serif; font-size: 13px; color: var(--neon-blue);
+  margin-left: auto; background: rgba(0,200,255,0.1); padding: 6px 14px;
+  border-radius: 20px; border: 1px solid rgba(0,200,255,0.2);
+}
+.topbar-alerts {
+  position: relative; cursor: pointer; padding: 8px;
+  border-radius: 8px; transition: all 0.2s ease;
+}
+.topbar-alerts:hover { background: rgba(255,51,102,0.1); }
+.alert-bell { font-size: 20px; }
+.alert-count {
+  position: absolute; top: 4px; right: 4px; width: 16px; height: 16px;
+  background: var(--neon-red); border-radius: 50%; font-size: 9px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.topbar-user { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.user-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+  border: 2px solid rgba(168,85,247,0.4);
+}
+
+/* Main content */
+.main-content {
+  margin-left: 72px; padding-top: 60px; min-height: 100vh;
+}
+
+/* Sections */
+.section {
+  display: none; padding: 24px; min-height: calc(100vh - 60px);
+  animation: sectionReveal 0.4s ease;
+}
+@keyframes sectionReveal { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.section.active { display: block; }
+
+/* Section headers */
+.section-header {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 28px;
+}
+.section-icon {
+  width: 52px; height: 52px; border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(0,255,136,0.2), rgba(0,200,255,0.2));
+  border: 1px solid var(--border-glow); display: flex; align-items: center; justify-content: center;
+  font-size: 24px; box-shadow: var(--shadow-neon-green);
+}
+.section-title { font-family: 'Orbitron', sans-serif; font-size: clamp(18px, 2.5vw, 26px); font-weight: 800; color: var(--text-primary); }
+.section-subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+/* Cards */
+.card {
+  background: var(--bg-card); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg); padding: 20px; backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-card); transition: all 0.3s ease;
+}
+.card:hover { border-color: rgba(0,200,255,0.3); box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 20px rgba(0,200,255,0.05); }
+
+.card-title { font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+
+/* Grid layouts */
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 16px; }
+
+/* Stat cards */
+.stat-card {
+  background: var(--bg-glass); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg); padding: 20px; backdrop-filter: blur(10px);
+  position: relative; overflow: hidden; transition: all 0.3s ease; cursor: default;
+}
+.stat-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+}
+.stat-card.green::before { background: linear-gradient(90deg, transparent, var(--neon-green), transparent); box-shadow: 0 0 10px var(--neon-green); }
+.stat-card.blue::before { background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); box-shadow: 0 0 10px var(--neon-blue); }
+.stat-card.red::before { background: linear-gradient(90deg, transparent, var(--neon-red), transparent); box-shadow: 0 0 10px var(--neon-red); }
+.stat-card.yellow::before { background: linear-gradient(90deg, transparent, var(--neon-yellow), transparent); box-shadow: 0 0 10px var(--neon-yellow); }
+
+.stat-card:hover { transform: translateY(-4px); border-color: rgba(0,200,255,0.3); }
+.stat-emoji { font-size: 28px; margin-bottom: 8px; }
+.stat-value {
+  font-family: 'Orbitron', sans-serif; font-size: 32px; font-weight: 800;
+  line-height: 1; margin-bottom: 4px;
+}
+.stat-card.green .stat-value { color: var(--neon-green); text-shadow: 0 0 20px rgba(0,255,136,0.5); }
+.stat-card.blue .stat-value { color: var(--neon-blue); text-shadow: 0 0 20px rgba(0,200,255,0.5); }
+.stat-card.red .stat-value { color: var(--neon-red); text-shadow: 0 0 20px rgba(255,51,102,0.5); }
+.stat-card.yellow .stat-value { color: var(--neon-yellow); text-shadow: 0 0 20px rgba(255,204,0,0.5); }
+.stat-label { font-size: 12px; color: var(--text-secondary); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+.stat-trend { font-size: 11px; color: var(--neon-green); margin-top: 6px; }
+.stat-bg-icon { position: absolute; right: 12px; bottom: 8px; font-size: 48px; opacity: 0.06; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px;
+  border-radius: var(--radius-md); font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all 0.25s ease; border: 1px solid transparent; position: relative; overflow: hidden;
+  font-family: 'Inter', sans-serif; text-decoration: none;
+}
+.btn::after {
+  content: ''; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(255,255,255,0.3), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn:active::after { opacity: 1; }
+
+.btn-primary {
+  background: linear-gradient(135deg, rgba(0,255,136,0.2), rgba(0,200,255,0.2));
+  border-color: var(--neon-green); color: var(--neon-green);
+  box-shadow: var(--shadow-neon-green);
+}
+.btn-primary:hover { background: rgba(0,255,136,0.3); transform: translateY(-2px); box-shadow: 0 0 30px rgba(0,255,136,0.4); }
+
+.btn-blue {
+  background: linear-gradient(135deg, rgba(0,200,255,0.2), rgba(0,100,200,0.2));
+  border-color: var(--neon-blue); color: var(--neon-blue);
+}
+.btn-blue:hover { background: rgba(0,200,255,0.3); transform: translateY(-2px); }
+
+.btn-red {
+  background: linear-gradient(135deg, rgba(255,51,102,0.2), rgba(180,0,50,0.2));
+  border-color: var(--neon-red); color: var(--neon-red);
+}
+.btn-red:hover { background: rgba(255,51,102,0.3); transform: translateY(-2px); box-shadow: 0 0 20px rgba(255,51,102,0.3); }
+
+.btn-ghost { background: transparent; border-color: var(--border-glass); color: var(--text-secondary); }
+.btn-ghost:hover { border-color: var(--neon-blue); color: var(--neon-blue); }
+
+.btn-lg { padding: 16px 32px; font-size: 15px; border-radius: var(--radius-lg); }
+.btn-sm { padding: 7px 14px; font-size: 11px; }
+
+/* Progress bars */
+.progress-wrap { margin-bottom: 12px; }
+.progress-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.progress-bar { height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 4px; transition: width 1s cubic-bezier(0.4,0,0.2,1); }
+.progress-fill.green { background: linear-gradient(90deg, #00ff88, #00c96e); box-shadow: 0 0 8px rgba(0,255,136,0.5); }
+.progress-fill.yellow { background: linear-gradient(90deg, #ffcc00, #ff8c00); box-shadow: 0 0 8px rgba(255,204,0,0.5); }
+.progress-fill.red { background: linear-gradient(90deg, #ff3366, #cc0033); box-shadow: 0 0 8px rgba(255,51,102,0.5); }
+.progress-fill.blue { background: linear-gradient(90deg, #00c8ff, #0055ff); box-shadow: 0 0 8px rgba(0,200,255,0.5); }
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+  border-radius: 20px; font-size: 11px; font-weight: 600; border: 1px solid transparent;
+}
+.badge-green { background: rgba(0,255,136,0.1); border-color: rgba(0,255,136,0.3); color: var(--neon-green); }
+.badge-yellow { background: rgba(255,204,0,0.1); border-color: rgba(255,204,0,0.3); color: var(--neon-yellow); }
+.badge-red { background: rgba(255,51,102,0.1); border-color: rgba(255,51,102,0.3); color: var(--neon-red); }
+.badge-blue { background: rgba(0,200,255,0.1); border-color: rgba(0,200,255,0.3); color: var(--neon-blue); }
+.badge-purple { background: rgba(168,85,247,0.1); border-color: rgba(168,85,247,0.3); color: var(--neon-purple); }
+
+/* Tables */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 600;
+  color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;
+  border-bottom: 1px solid var(--border-glass);
+}
+.data-table td { padding: 12px 14px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.data-table tr:hover td { background: rgba(0,200,255,0.03); }
+
+/* Notifications panel */
+#notifications-panel {
+  position: fixed; right: 16px; bottom: 16px; z-index: 2000;
+  display: flex; flex-direction: column; gap: 8px; max-width: 340px;
+}
+.notification {
+  background: rgba(4, 20, 40, 0.95); border-radius: var(--radius-md); padding: 14px 16px;
+  display: flex; align-items: flex-start; gap: 12px; backdrop-filter: blur(20px);
+  animation: notifSlide 0.4s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  border-left: 3px solid var(--neon-green);
+}
+.notification.alert { border-left-color: var(--neon-red); }
+.notification.warning { border-left-color: var(--neon-yellow); }
+.notification.info { border-left-color: var(--neon-blue); }
+@keyframes notifSlide { from { opacity:0; transform:translateX(100px); } to { opacity:1; transform:translateX(0); } }
+.notif-icon { font-size: 20px; flex-shrink: 0; }
+.notif-content {}
+.notif-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.notif-msg { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+.notif-time { font-size: 10px; color: var(--text-dim); margin-top: 4px; }
+
+/* Floating emojis */
+.floating-emojis { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.float-emoji {
+  position: absolute; font-size: 24px; opacity: 0.08;
+  animation: floatAnim var(--dur, 15s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes floatAnim {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.08; }
+  90% { opacity: 0.08; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+/* ============================================================
+   SECTION 3: HOME DASHBOARD
+   ============================================================ */
+.dashboard-hero {
+  background: linear-gradient(135deg, rgba(0,20,40,0.8) 0%, rgba(0,40,80,0.6) 100%);
+  border: 1px solid var(--border-glass); border-radius: var(--radius-lg);
+  padding: 32px; margin-bottom: 24px; position: relative; overflow: hidden;
+}
+.dashboard-hero::before {
+  content: ''; position: absolute; top: -50%; right: -10%;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%);
+}
+.hero-greeting { font-size: 13px; color: var(--text-secondary); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.hero-title { font-family: 'Orbitron', sans-serif; font-size: clamp(20px, 3vw, 32px); font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
+.hero-title span { background: linear-gradient(135deg, var(--neon-green), var(--neon-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.quick-action-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 16px 20px; background: var(--bg-glass); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md); cursor: pointer; transition: all 0.3s ease;
+  min-width: 90px; text-align: center;
+}
+.quick-action-btn:hover { border-color: var(--neon-blue); background: rgba(0,200,255,0.1); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,200,255,0.15); }
+.quick-action-btn .qa-icon { font-size: 24px; }
+.quick-action-btn .qa-label { font-size: 10px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ============================================================
+   SECTION 8: SMART MAP
+   ============================================================ */
+#map-canvas {
+  width: 100%; height: 520px; border-radius: var(--radius-lg);
+  background: #040e1c; border: 1px solid var(--border-glass);
+  position: relative; overflow: hidden; cursor: crosshair;
+}
+.map-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(0,200,255,0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0,200,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.map-roads {
+  position: absolute; inset: 0;
+  background-image: 
+    linear-gradient(180deg, transparent 49%, rgba(0,200,255,0.07) 49.5%, transparent 50.5%),
+    linear-gradient(90deg, transparent 24%, rgba(0,200,255,0.07) 24.5%, transparent 25.5%),
+    linear-gradient(90deg, transparent 49%, rgba(0,200,255,0.1) 49.5%, transparent 50.5%),
+    linear-gradient(90deg, transparent 74%, rgba(0,200,255,0.07) 74.5%, transparent 75.5%),
+    linear-gradient(180deg, transparent 24%, rgba(0,200,255,0.07) 24.5%, transparent 25.5%),
+    linear-gradient(180deg, transparent 74%, rgba(0,200,255,0.07) 74.5%, transparent 75.5%);
+}
+.map-marker {
+  position: absolute; transform: translate(-50%, -50%);
+  cursor: pointer; transition: transform 0.2s ease;
+  z-index: 10;
+}
+.map-marker:hover { transform: translate(-50%, -50%) scale(1.4); z-index: 20; }
+.map-marker-icon { font-size: 22px; display: block; filter: drop-shadow(0 0 6px rgba(0,255,136,0.8)); }
+.map-marker.truck .map-marker-icon { animation: truckMove 0.3s ease; filter: drop-shadow(0 0 8px rgba(0,200,255,0.9)); }
+.map-marker.garbage .map-marker-icon { animation: garbagePulse 2s infinite; filter: drop-shadow(0 0 6px rgba(255,51,102,0.7)); }
+@keyframes garbagePulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.2);} }
+.map-marker.restricted .map-marker-icon { filter: drop-shadow(0 0 10px rgba(255,51,102,0.9)); animation: restrictedGlow 1.5s infinite; }
+@keyframes restrictedGlow { 0%,100%{filter:drop-shadow(0 0 10px rgba(255,51,102,0.9));} 50%{filter:drop-shadow(0 0 18px rgba(255,51,102,1));} }
+
+.truck-trail {
+  position: absolute; width: 4px; border-radius: 2px;
+  background: linear-gradient(180deg, transparent, rgba(0,200,255,0.6));
+  transform-origin: top center; pointer-events: none; z-index: 5;
+}
+
+.map-popup {
+  position: absolute; background: rgba(4,20,40,0.97); border: 1px solid var(--neon-blue);
+  border-radius: var(--radius-md); padding: 14px; min-width: 180px;
+  backdrop-filter: blur(20px); box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 20px rgba(0,200,255,0.1);
+  z-index: 100; display: none; font-size: 12px;
+}
+.map-popup.active { display: block; animation: popupIn 0.2s ease; }
+@keyframes popupIn { from { opacity:0; transform:scale(0.9); } to { opacity:1; transform:scale(1); } }
+.popup-title { font-family: 'Orbitron', sans-serif; font-size: 11px; color: var(--neon-blue); margin-bottom: 8px; }
+.popup-row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.popup-key { color: var(--text-dim); }
+.popup-val { color: var(--text-primary); font-weight: 600; }
+
+.map-legend {
+  display: flex; gap: 16px; flex-wrap: wrap; padding: 12px 16px;
+  background: rgba(0,0,0,0.4); border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  border-top: 1px solid var(--border-glass); margin-top: -1px;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+
+.map-controls {
+  position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 50;
+}
+.map-ctrl-btn {
+  width: 36px; height: 36px; background: rgba(4,20,40,0.9); border: 1px solid var(--border-glass);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px; color: var(--text-secondary); transition: all 0.2s;
+}
+.map-ctrl-btn:hover { border-color: var(--neon-blue); color: var(--neon-blue); }
+
+/* ============================================================
+   TRUCK SYSTEM
+   ============================================================ */
+.truck-card {
+  background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: var(--radius-lg);
+  padding: 18px; transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+.truck-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+}
+.truck-card.moving::after { background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); }
+.truck-card.cleaning::after { background: linear-gradient(90deg, transparent, var(--neon-green), transparent); }
+.truck-card.completed::after { background: linear-gradient(90deg, transparent, #22c55e, transparent); }
+.truck-card.assigned::after { background: linear-gradient(90deg, transparent, var(--neon-yellow), transparent); }
+
+.truck-card:hover { transform: translateY(-3px); border-color: rgba(0,200,255,0.3); }
+.truck-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.truck-id { font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.truck-route { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+.truck-progress-wrap { margin: 12px 0; }
+.truck-stats { display: flex; gap: 12px; margin-top: 12px; }
+.truck-stat { text-align: center; flex: 1; padding: 8px; background: rgba(0,0,0,0.2); border-radius: 6px; }
+.truck-stat-val { font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700; color: var(--neon-blue); }
+.truck-stat-key { font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+
+/* ============================================================
+   SCHEDULE
+   ============================================================ */
+.schedule-card {
+  background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: var(--radius-lg);
+  padding: 20px; transition: all 0.3s ease;
+}
+.schedule-area { font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.schedule-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.schedule-type { font-size: 13px; min-width: 90px; color: var(--text-secondary); }
+.schedule-time { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: var(--neon-blue); }
+.schedule-countdown { font-size: 11px; color: var(--neon-green); margin-left: auto; font-family: 'Orbitron', sans-serif; }
+
+/* ============================================================
+   POLICE REPORTING
+   ============================================================ */
+.police-alert-banner {
+  background: linear-gradient(135deg, rgba(255,51,102,0.15), rgba(180,0,50,0.1));
+  border: 1px solid rgba(255,51,102,0.4); border-radius: var(--radius-lg);
+  padding: 20px 24px; display: flex; align-items: center; gap: 16px;
+  margin-bottom: 24px; animation: alertPulse 2s infinite;
+}
+@keyframes alertPulse {
+  0%,100% { box-shadow: 0 0 0 rgba(255,51,102,0); }
+  50% { box-shadow: 0 0 20px rgba(255,51,102,0.2); }
+}
+.police-alert-icon { font-size: 32px; animation: rotate 3s linear infinite; }
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.police-alert-text h3 { font-family: 'Orbitron', sans-serif; font-size: 14px; color: var(--neon-red); }
+.police-alert-text p { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+
+.violation-card {
+  background: var(--bg-card); border: 1px solid rgba(255,51,102,0.2); border-radius: var(--radius-lg);
+  padding: 16px; transition: all 0.3s ease;
+}
+.violation-card.critical { border-color: rgba(255,51,102,0.5); box-shadow: 0 0 15px rgba(255,51,102,0.1); }
+
+/* ============================================================
+   GARBAGE INTELLIGENCE
+   ============================================================ */
+.level-indicator {
+  display: flex; align-items: center; gap: 12px; padding: 16px;
+  background: var(--bg-glass); border-radius: var(--radius-md);
+  border: 1px solid var(--border-glass); margin-bottom: 8px; transition: all 0.3s ease;
+}
+.level-indicator:hover { border-color: rgba(0,200,255,0.3); }
+.level-percentage { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 800; min-width: 56px; }
+.level-clean { color: var(--neon-green); }
+.level-moderate { color: var(--neon-yellow); }
+.level-critical { color: var(--neon-red); }
+.level-info { flex: 1; }
+.level-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.level-location { font-size: 11px; color: var(--text-dim); }
+.level-bar-wrap { width: 100px; }
+
+/* ============================================================
+   AWARENESS SECTION
+   ============================================================ */
+.awareness-card {
+  background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-lg);
+  padding: 24px; text-align: center; transition: all 0.3s ease; cursor: default;
+}
+.awareness-card:hover { transform: translateY(-4px); border-color: rgba(0,255,136,0.3); box-shadow: 0 8px 30px rgba(0,255,136,0.1); }
+.awareness-icon { font-size: 44px; margin-bottom: 14px; filter: drop-shadow(0 0 10px rgba(0,255,136,0.5)); }
+.awareness-title { font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+.awareness-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+/* ============================================================
+   CLEANLINESS SCORE
+   ============================================================ */
+.score-ring {
+  position: relative; width: 160px; height: 160px; margin: 0 auto 20px;
+}
+.score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.score-ring-bg { fill: transparent; stroke: rgba(255,255,255,0.05); stroke-width: 10; }
+.score-ring-fill {
+  fill: transparent; stroke: var(--neon-green); stroke-width: 10;
+  stroke-linecap: round; stroke-dasharray: 452; stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 8px rgba(0,255,136,0.7));
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1);
+}
+.score-value {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+}
+.score-num { font-size: 36px; font-weight: 900; color: var(--neon-green); text-shadow: 0 0 20px rgba(0,255,136,0.6); }
+.score-total { font-size: 12px; color: var(--text-secondary); }
+
+/* ============================================================
+   ADMIN DASHBOARD
+   ============================================================ */
+.admin-metric {
+  background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-md);
+  padding: 16px; display: flex; align-items: center; gap: 14px;
+}
+.admin-metric-icon { font-size: 28px; }
+.admin-metric-val { font-family: 'Orbitron', sans-serif; font-size: 22px; font-weight: 800; }
+.admin-metric-key { font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+
+/* ============================================================
+   CHART CONTAINERS
+   ============================================================ */
+.chart-container { position: relative; height: 220px; }
+canvas.chart { width: 100% !important; height: 100% !important; }
+
+/* ============================================================
+   FORMS
+   ============================================================ */
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.form-input {
+  width: 100%; padding: 11px 14px; background: rgba(0,0,0,0.4); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md); color: var(--text-primary); font-size: 13px; font-family: 'Inter', sans-serif;
+  transition: all 0.2s ease;
+}
+.form-input:focus { outline: none; border-color: var(--neon-blue); box-shadow: 0 0 0 2px rgba(0,200,255,0.1); }
+.form-input::placeholder { color: var(--text-dim); }
+.form-select {
+  width: 100%; padding: 11px 14px; background: rgba(0,0,0,0.6); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md); color: var(--text-primary); font-size: 13px; cursor: pointer;
+  appearance: none;
+}
+.form-select:focus { outline: none; border-color: var(--neon-blue); }
+.form-textarea {
+  width: 100%; padding: 11px 14px; background: rgba(0,0,0,0.4); border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md); color: var(--text-primary); font-size: 13px;
+  resize: vertical; min-height: 90px; font-family: 'Inter', sans-serif;
+}
+.form-textarea:focus { outline: none; border-color: var(--neon-blue); }
+
+/* Profile */
+.profile-avatar {
+  width: 100px; height: 100px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+  display: flex; align-items: center; justify-content: center; font-size: 44px;
+  margin: 0 auto 16px; border: 3px solid rgba(0,255,136,0.3);
+  box-shadow: 0 0 30px rgba(0,255,136,0.3);
+}
+
+/* Route map */
+.route-svg { width: 100%; height: 300px; }
+
+/* Restriction zone */
+.zone-item {
+  display: flex; align-items: center; gap: 14px; padding: 16px;
+  background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-md);
+  margin-bottom: 10px; transition: all 0.3s ease;
+}
+.zone-item.danger { border-color: rgba(255,51,102,0.3); }
+.zone-item:hover { border-color: rgba(0,200,255,0.3); }
+.zone-indicator { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+
+/* ============================================================
+   ANIMATIONS & UTILITIES
+   ============================================================ */
+.pulse { animation: pulseAnim 2s infinite; }
+@keyframes pulseAnim { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
+
+.glow-text { text-shadow: 0 0 20px currentColor; }
+.neon-green { color: var(--neon-green); }
+.neon-blue { color: var(--neon-blue); }
+.neon-red { color: var(--neon-red); }
+.neon-yellow { color: var(--neon-yellow); }
+.neon-purple { color: var(--neon-purple); }
+
+.mt-4 { margin-top: 16px; }
+.mt-6 { margin-top: 24px; }
+.mb-4 { margin-bottom: 16px; }
+.mb-6 { margin-bottom: 24px; }
+.flex { display: flex; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+.text-center { text-align: center; }
+.w-full { width: 100%; }
+
+/* Scrollable container */
+.scroll-box { max-height: 360px; overflow-y: auto; }
+
+/* Report history table rows */
+.rh-row { cursor: pointer; }
+.rh-row:hover { background: rgba(0,200,255,0.05) !important; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .sidebar { width: 0; }
+  .sidebar:hover { width: 72px; }
+  .sidebar:hover .nav-label { opacity: 0; }
+  .main-content { margin-left: 0; }
+  .topbar { left: 0; }
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+}
+</style>
 </head>
-<body data-theme="wedding">
+<body>
 
-    <!-- Loading Screen -->
-    <div id="loader">
-        <div class="loader-content">
-            <h1 class="loader-logo">Utsav ✨</h1>
-            <p>Preparing Royal Elegance...</p>
-            <div class="progress-bar"><div class="progress"></div></div>
-        </div>
+<!-- Floating Emojis Background -->
+<div class="floating-emojis" id="float-emojis"></div>
+
+<!-- ======================== SPLASH SCREEN ======================== -->
+<div id="splash-screen">
+  <div class="splash-bg-grid"></div>
+
+  <!-- Animated rings -->
+  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+    <div style="width:500px;height:500px;border-radius:50%;border:1px solid rgba(0,255,136,0.05);animation:ringExpand 4s ease-in-out infinite;position:absolute;"></div>
+    <div style="width:400px;height:400px;border-radius:50%;border:1px solid rgba(0,200,255,0.07);animation:ringExpand 4s ease-in-out 1s infinite;position:absolute;"></div>
+    <div style="width:300px;height:300px;border-radius:50%;border:1px solid rgba(168,85,247,0.07);animation:ringExpand 4s ease-in-out 2s infinite;position:absolute;"></div>
+  </div>
+  <style>
+    @keyframes ringExpand { 0%{transform:scale(0.8);opacity:0.8;} 100%{transform:scale(1.4);opacity:0;} }
+  </style>
+
+  <div class="splash-globe">🌍</div>
+  <div class="splash-title">CleanSphere AI</div>
+  <div class="splash-subtitle">Smart Waste Intelligence & City Control System</div>
+  <div style="margin-top:30px;display:flex;gap:20px;font-size:24px;animation:fadeInUp 1s ease 0.8s both;">
+    <span style="animation:bounce 1.5s ease-in-out infinite 0s" class="float-icon">🚛</span>
+    <span style="animation:bounce 1.5s ease-in-out infinite 0.2s" class="float-icon">🗑️</span>
+    <span style="animation:bounce 1.5s ease-in-out infinite 0.4s" class="float-icon">♻️</span>
+    <span style="animation:bounce 1.5s ease-in-out infinite 0.6s" class="float-icon">🚨</span>
+    <span style="animation:bounce 1.5s ease-in-out infinite 0.8s" class="float-icon">🪣</span>
+  </div>
+  <style>@keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }</style>
+  <button class="splash-enter-btn" onclick="startInit()">⚡ LAUNCH SYSTEM</button>
+  <div style="position:absolute;bottom:20px;font-size:11px;color:var(--text-dim);letter-spacing:2px;">v3.2.1 · GOVERNMENT CERTIFIED · UPTIME: 99.97%</div>
+</div>
+
+<!-- ======================== INIT SCREEN ======================== -->
+<div id="init-screen">
+  <div class="splash-bg-grid"></div>
+  <div class="init-header">
+    <h1>🌍 CleanSphere AI — System Boot</h1>
+    <p>Smart City Control System Initializing…</p>
+  </div>
+  <div class="init-terminal">
+    <div class="terminal-header">
+      <div class="terminal-dot"></div>
+      <div class="terminal-dot"></div>
+      <div class="terminal-dot"></div>
+      <div class="terminal-title">cleansphere@smartcity:~$</div>
     </div>
+    <div id="log-container"></div>
+  </div>
+  <div class="init-progress-wrap">
+    <div class="init-progress-label">
+      <span id="init-step-label">Initializing...</span>
+      <span id="init-pct">0%</span>
+    </div>
+    <div class="init-progress-bar"><div class="init-progress-fill" id="init-bar"></div></div>
+  </div>
+  <div class="init-success" id="init-success">
+    <div class="success-badge">✔ System Active</div>
+    <div class="success-badge">✔ Real-Time Data Connected</div>
+    <div class="success-badge">✔ 8 Trucks Online</div>
+  </div>
+</div>
 
-    <!-- Custom Cursor -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
+<!-- ======================== MAIN APP ======================== -->
+<div id="app">
 
-    <!-- Background Music -->
-    <audio id="bg-music" loop>
-        <source src="https://assets.mixkit.co/music/preview/mixkit-indian-meditation-408.mp3" type="audio/mpeg">
-    </audio>
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">🌿</div>
+    <div class="sidebar-divider"></div>
+    <a class="nav-item active" onclick="showSection('dashboard')" id="nav-dashboard">
+      <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+    </a>
+    <a class="nav-item" onclick="showSection('map')" id="nav-map">
+      <span class="nav-icon">🗺️</span><span class="nav-label">Smart Map</span>
+    </a>
+    <a class="nav-item" onclick="showSection('trucks')" id="nav-trucks">
+      <span class="nav-icon">🚛</span><span class="nav-label">Truck System</span>
+    </a>
+    <a class="nav-item" onclick="showSection('routes')" id="nav-routes">
+      <span class="nav-icon">🛣️</span><span class="nav-label">Route Optimization</span>
+    </a>
+    <a class="nav-item" onclick="showSection('schedule')" id="nav-schedule">
+      <span class="nav-icon">⏰</span><span class="nav-label">Schedule</span>
+    </a>
+    <a class="nav-item" onclick="showSection('report')" id="nav-report">
+      <span class="nav-icon">📸</span><span class="nav-label">Report Garbage</span>
+    </a>
+    <a class="nav-item" onclick="showSection('intelligence')" id="nav-intelligence">
+      <span class="nav-icon">🧠</span><span class="nav-label">Garbage Intelligence</span>
+    </a>
+    <a class="nav-item" onclick="showSection('history')" id="nav-history">
+      <span class="nav-icon">📋</span><span class="nav-label">Report History</span>
+    </a>
+    <div class="sidebar-divider"></div>
+    <a class="nav-item" onclick="showSection('restriction')" id="nav-restriction">
+      <span class="nav-icon">🚫</span><span class="nav-label">Restriction Zones</span><span class="nav-badge" id="badge-restriction">3</span>
+    </a>
+    <a class="nav-item" onclick="showSection('police')" id="nav-police">
+      <span class="nav-icon">🚓</span><span class="nav-label">Police Reporting</span><span class="nav-badge" id="badge-police">2</span>
+    </a>
+    <a class="nav-item" onclick="showSection('violations')" id="nav-violations">
+      <span class="nav-icon">⚠️</span><span class="nav-label">Violation Tracking</span>
+    </a>
+    <div class="sidebar-divider"></div>
+    <a class="nav-item" onclick="showSection('reduction')" id="nav-reduction">
+      <span class="nav-icon">♻️</span><span class="nav-label">Waste Reduction</span>
+    </a>
+    <a class="nav-item" onclick="showSection('awareness')" id="nav-awareness">
+      <span class="nav-icon">📢</span><span class="nav-label">Awareness</span>
+    </a>
+    <a class="nav-item" onclick="showSection('score')" id="nav-score">
+      <span class="nav-icon">🏆</span><span class="nav-label">Cleanliness Score</span>
+    </a>
+    <a class="nav-item" onclick="showSection('profile')" id="nav-profile">
+      <span class="nav-icon">👤</span><span class="nav-label">User Profile</span>
+    </a>
+    <a class="nav-item" onclick="showSection('admin')" id="nav-admin">
+      <span class="nav-icon">⚙️</span><span class="nav-label">Admin Dashboard</span>
+    </a>
+  </nav>
 
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">Utsav<span>.</span></a>
-            <div class="nav-links">
-                <a href="#services">Services</a>
-                <a href="#gallery">Gallery</a>
-                <a href="#pricing">Pricing</a>
-                <a href="#about">Our Story</a>
-            </div>
-            <div class="nav-controls">
-                <!-- Theme Switcher (Innovation Zone) -->
-                <div class="theme-switcher">
-                    <select id="festivalMode">
-                        <option value="wedding">💍 Wedding Mode</option>
-                        <option value="diwali">🪔 Diwali Mode</option>
-                        <option value="birthday">🎂 Birthday Mode</option>
-                    </select>
-                </div>
-                <button id="music-btn" title="Toggle Music"><i class="fas fa-music"></i></button>
-                <button id="dark-mode-btn" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
-                <button class="btn-primary" onclick="location.href='#booking'">Book Now</button>
-            </div>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-title">CleanSphere AI</div>
+    <div class="topbar-status">
+      <div class="status-dot"></div>
+      LIVE MONITORING ACTIVE
+    </div>
+    <span style="height:20px;width:1px;background:var(--border-glass);margin:0 8px;"></span>
+    <span style="font-size:12px;color:var(--text-secondary);">8 Trucks Online · 24 Zones Active</span>
+    <div class="topbar-time" id="topbar-clock">00:00:00</div>
+    <div class="topbar-alerts" onclick="showSection('violations')">
+      <span class="alert-bell">🔔</span>
+      <span class="alert-count" id="notif-count">5</span>
+    </div>
+    <div class="topbar-user">
+      <div class="user-avatar">👨‍💼</div>
+      <span style="font-size:12px;color:var(--text-secondary);">Admin</span>
+    </div>
+  </header>
+
+  <!-- ======================== MAIN CONTENT ======================== -->
+  <main class="main-content">
+
+    <!-- ========== SECTION: DASHBOARD ========== -->
+    <section class="section active" id="section-dashboard">
+      <div class="dashboard-hero">
+        <div class="hero-greeting">Welcome back, Admin Officer</div>
+        <div class="hero-title">City Waste Control <span>Command Center</span></div>
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px;">Real-time monitoring · 8 active trucks · 24 managed zones · Live AI analysis</p>
+        <div class="hero-actions">
+          <div class="quick-action-btn" onclick="showSection('report')"><div class="qa-icon">📸</div><div class="qa-label">Report Garbage</div></div>
+          <div class="quick-action-btn" onclick="showSection('trucks')"><div class="qa-icon">🚛</div><div class="qa-label">View Trucks</div></div>
+          <div class="quick-action-btn" onclick="showSection('map')"><div class="qa-icon">🗺️</div><div class="qa-label">Smart Map</div></div>
+          <div class="quick-action-btn" onclick="showSection('police')"><div class="qa-icon">🚨</div><div class="qa-label">Report Violation</div></div>
+          <div class="quick-action-btn" onclick="showSection('schedule')"><div class="qa-icon">⏰</div><div class="qa-label">Schedule</div></div>
+          <div class="quick-action-btn" onclick="showSection('admin')"><div class="qa-icon">📊</div><div class="qa-label">Analytics</div></div>
         </div>
-    </nav>
+      </div>
+      
+      <!-- Live Stats -->
+      <div class="grid-4 mb-6">
+        <div class="stat-card green">
+          <div class="stat-emoji">🚛</div>
+          <div class="stat-value" id="stat-trucks">8</div>
+          <div class="stat-label">Active Trucks</div>
+          <div class="stat-trend">↑ All operational</div>
+          <div class="stat-bg-icon">🚛</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-emoji">🗑️</div>
+          <div class="stat-value" id="stat-garbage">47</div>
+          <div class="stat-label">Garbage Points</div>
+          <div class="stat-trend">↓ 12 cleared today</div>
+          <div class="stat-bg-icon">🗑️</div>
+        </div>
+        <div class="stat-card yellow">
+          <div class="stat-emoji">🚫</div>
+          <div class="stat-value" id="stat-violations">13</div>
+          <div class="stat-label">Violations Today</div>
+          <div class="stat-trend">↑ 3 new alerts</div>
+          <div class="stat-bg-icon">🚫</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-emoji">✅</div>
+          <div class="stat-value" id="stat-clean">18</div>
+          <div class="stat-label">Clean Zones</div>
+          <div class="stat-trend">↑ +2 this hour</div>
+          <div class="stat-bg-icon">✅</div>
+        </div>
+      </div>
 
-    <!-- Hero Section -->
-    <section id="hero">
-        <div class="hero-bg" id="hero-img"></div>
-        <div class="particles" id="particles"></div>
-        <div class="hero-content">
-            <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1200">Where Every Celebration Becomes a Royal Memory ✨</h1>
-            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1200">From Birthdays to Big Fat Indian Weddings, experience elite décor that leaves a lasting impression.</p>
-            <div class="hero-actions" data-aos="fade-up" data-aos-delay="600" data-aos-duration="1200">
-                <a href="#booking" class="btn-royal glow-btn">Reserve Your Date</a>
-                <a href="#gallery" class="btn-outline"><i class="fas fa-play-circle"></i> View Portfolio</a>
-            </div>
+      <!-- Charts Row -->
+      <div class="grid-2 mb-6">
+        <div class="card">
+          <div class="card-title">📈 Garbage Collection (24h)</div>
+          <div class="chart-container"><canvas id="chart-collection"></canvas></div>
         </div>
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <i class="fas fa-chevron-down"></i>
+        <div class="card">
+          <div class="card-title">🗺️ Zone Status Overview</div>
+          <div class="chart-container"><canvas id="chart-zones"></canvas></div>
         </div>
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🚨 Live Alerts</div>
+          <div id="dashboard-alerts-list" style="max-height:220px;overflow-y:auto;"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">🚛 Truck Live Feed</div>
+          <div id="dashboard-trucks-feed" style="max-height:220px;overflow-y:auto;"></div>
+        </div>
+      </div>
     </section>
 
-    <!-- Services -->
-    <section id="services" class="section">
-        <div class="section-header" data-aos="fade-up">
-            <h2 class="section-title">Our Expertise.</h2>
-            <p class="section-subtitle">Crafting unique experiences for every milestone.</p>
+    <!-- ========== SECTION: SMART MAP ========== -->
+    <section class="section" id="section-map">
+      <div class="section-header">
+        <div class="section-icon">🗺️</div>
+        <div>
+          <div class="section-title">Smart City Map</div>
+          <div class="section-subtitle">Real-time tracking of trucks, garbage, and restricted zones</div>
         </div>
-        <div class="services-grid container">
-            <div class="service-card tilt-card" data-aos="zoom-in" data-aos-delay="100">
-                <div class="icon">💍</div>
-                <h3>Grand Weddings</h3>
-                <p>Complete royal decorations inspired by Indian heritage.</p>
-                <button class="learn-more">Explore <i class="fas fa-arrow-right"></i></button>
-            </div>
-            <div class="service-card tilt-card" data-aos="zoom-in" data-aos-delay="200">
-                <div class="icon">🌿</div>
-                <h3>Mehendi & Sangeet</h3>
-                <p>Vibrant, colorful, and energetic backdrops.</p>
-                <button class="learn-more">Explore <i class="fas fa-arrow-right"></i></button>
-            </div>
-            <div class="service-card tilt-card" data-aos="zoom-in" data-aos-delay="300">
-                <div class="icon">🌼</div>
-                <h3>Haldi Ceremony</h3>
-                <p>Yellow and marigold themed subtle yet striking setups.</p>
-                <button class="learn-more">Explore <i class="fas fa-arrow-right"></i></button>
-            </div>
-            <div class="service-card tilt-card" data-aos="zoom-in" data-aos-delay="400">
-                <div class="icon">🎂</div>
-                <h3>Luxury Birthdays</h3>
-                <p>Thematic decoration for a magical memory.</p>
-                <button class="learn-more">Explore <i class="fas fa-arrow-right"></i></button>
-            </div>
-            <div class="service-card tilt-card" data-aos="zoom-in" data-aos-delay="500">
-                <div class="icon">❤️</div>
-                <h3>Corporate Galas</h3>
-                <p>Professional, sleek and modern event structures.</p>
-                <button class="learn-more">Explore <i class="fas fa-arrow-right"></i></button>
-            </div>
-            <div class="service-card tilt-card" data-aos="zoom-in" data-aos-delay="600">
-                <div class="icon">✨</div>
-                <h3>Anniversaries</h3>
-                <p>Intimate or grand celebrations of eternal love.</p>
-                <button class="learn-more">Explore <i class="fas fa-arrow-right"></i></button>
-            </div>
+        <div style="margin-left:auto;display:flex;gap:10px;">
+          <button class="btn btn-primary btn-sm" onclick="refreshMapMarkers()">🔄 Refresh</button>
+          <button class="btn btn-blue btn-sm">📡 Live Feed</button>
         </div>
+      </div>
+
+      <!-- Map filter bar -->
+      <div class="flex gap-3 mb-4 flex-wrap">
+        <button class="btn btn-sm btn-ghost map-filter active-filter" data-filter="trucks" onclick="toggleFilter(this)">🚛 Trucks</button>
+        <button class="btn btn-sm btn-ghost map-filter active-filter" data-filter="garbage" onclick="toggleFilter(this)">🗑️ Garbage</button>
+        <button class="btn btn-sm btn-ghost map-filter active-filter" data-filter="dustbin" onclick="toggleFilter(this)">🪣 Dustbins</button>
+        <button class="btn btn-sm btn-ghost map-filter active-filter" data-filter="restricted" onclick="toggleFilter(this)">🚫 Restricted</button>
+        <button class="btn btn-sm btn-ghost map-filter active-filter" data-filter="clean" onclick="toggleFilter(this)">✅ Cleaned</button>
+      </div>
+
+      <div id="map-canvas">
+        <div class="map-grid"></div>
+        <div class="map-roads"></div>
+        <!-- City name overlays -->
+        <div style="position:absolute;top:8%;left:20%;font-size:11px;color:rgba(0,200,255,0.3);font-family:'Orbitron',monospace;letter-spacing:2px;pointer-events:none;">MODEL TOWN</div>
+        <div style="position:absolute;top:55%;left:55%;font-size:11px;color:rgba(0,200,255,0.3);font-family:'Orbitron',monospace;letter-spacing:2px;pointer-events:none;">GULBERG</div>
+        <div style="position:absolute;top:30%;left:65%;font-size:11px;color:rgba(0,200,255,0.3);font-family:'Orbitron',monospace;letter-spacing:2px;pointer-events:none;">DHA</div>
+        <div style="position:absolute;top:75%;left:25%;font-size:11px;color:rgba(0,200,255,0.3);font-family:'Orbitron',monospace;letter-spacing:2px;pointer-events:none;">TOWNSHIP</div>
+        <div style="position:absolute;top:20%;left:43%;font-size:11px;color:rgba(0,200,255,0.3);font-family:'Orbitron',monospace;letter-spacing:2px;pointer-events:none;">JOHAR TOWN</div>
+        <!-- Map markers injected by JS -->
+        <div id="map-markers"></div>
+        <!-- Map controls -->
+        <div class="map-controls">
+          <div class="map-ctrl-btn" title="Zoom In">+</div>
+          <div class="map-ctrl-btn" title="Zoom Out">−</div>
+          <div class="map-ctrl-btn" title="Center">⊕</div>
+          <div class="map-ctrl-btn" title="Layers" onclick="showNotification('🗺️','Map Layers','Layer panel coming soon...','info')">☰</div>
+        </div>
+        <!-- Popup -->
+        <div class="map-popup" id="map-popup">
+          <div class="popup-title" id="popup-title">Location Info</div>
+          <div id="popup-content"></div>
+          <button class="btn btn-sm btn-primary mt-4" onclick="closePopup()" style="width:100%">Close ✕</button>
+        </div>
+      </div>
+      <div class="map-legend">
+        <div class="legend-item">🚛 Truck Moving</div>
+        <div class="legend-item">🗑️ Garbage Dump</div>
+        <div class="legend-item">🪣 Dustbin</div>
+        <div class="legend-item">🚫 Restricted Zone</div>
+        <div class="legend-item">⚠️ Critical Area</div>
+        <div class="legend-item">✅ Cleaned</div>
+        <div style="margin-left:auto;font-size:11px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;" id="map-timestamp">Last updated: just now</div>
+      </div>
     </section>
 
-    <!-- Gallery -->
-    <section id="gallery" class="section bg-light">
-        <div class="section-header" data-aos="fade-up">
-            <h2 class="section-title">Visual Excellence.</h2>
-            <p class="section-subtitle">Glimpses of our majestic setups.</p>
+    <!-- ========== SECTION: TRUCK SYSTEM ========== -->
+    <section class="section" id="section-trucks">
+      <div class="section-header">
+        <div class="section-icon">🚛</div>
+        <div>
+          <div class="section-title">Multi-Truck System</div>
+          <div class="section-subtitle">Live tracking of all 8 waste collection vehicles</div>
         </div>
-        <div class="container">
-            <div class="gallery-filters" data-aos="fade-up">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="wedding">Wedding</button>
-                <button class="filter-btn" data-filter="modern">Modern</button>
-                <button class="filter-btn" data-filter="luxury">Luxury</button>
-            </div>
-            <div class="gallery-masonry" data-aos="fade-up" data-aos-delay="200">
-                <!-- Using realistic unsplash urls with parameters to return different images -->
-                <div class="gallery-item wedding luxury"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=500" alt="Wedding"><div class="overlay"><h4>Royal Mandap</h4></div></div>
-                <div class="gallery-item modern"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=500" alt="Modern"><div class="overlay"><h4>Modern Reception</h4></div></div>
-                <div class="gallery-item wedding"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=500" alt="Wedding"><div class="overlay"><h4>Floral Setup</h4></div></div>
-                <div class="gallery-item luxury"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=500" alt="Luxury"><div class="overlay"><h4>Luxury Table Decor</h4></div></div>
-                <div class="gallery-item modern wedding"><img src="https://images.unsplash.com/photo-1542152865-b77826d52eed?q=80&w=500" alt="Lighting"><div class="overlay"><h4>Lighting Elegance</h4></div></div>
-                <div class="gallery-item luxury"><img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?q=80&w=500" alt="Luxury Event"><div class="overlay"><h4>Grand Entrance</h4></div></div>
-            </div>
+        <div style="margin-left:auto;">
+          <button class="btn btn-primary" onclick="dispatchAllTrucks()">📡 Dispatch All</button>
         </div>
+      </div>
+      <div class="grid-4 mb-6" id="truck-stats-row"></div>
+      <div class="grid-3" id="trucks-grid"></div>
     </section>
 
-    <!-- Pricing System -->
-    <section id="pricing" class="section">
-        <div class="section-header" data-aos="fade-up">
-            <h2 class="section-title">Transparent Luxury.</h2>
-            <p class="section-subtitle">Choose the package that crowns your event.</p>
+    <!-- ========== SECTION: ROUTE OPTIMIZATION ========== -->
+    <section class="section" id="section-routes">
+      <div class="section-header">
+        <div class="section-icon">🛣️</div>
+        <div>
+          <div class="section-title">Route Optimization</div>
+          <div class="section-subtitle">AI-powered route planning for maximum efficiency</div>
         </div>
-        <div class="pricing-deck container">
-            <!-- Basic Plan -->
-            <div class="pricing-card" data-aos="fade-right">
-                <h4 class="plan-name">Classic</h4>
-                <div class="plan-price"><h5>₹19,999<span>/event</span></h5></div>
-                <ul class="plan-features">
-                    <li><i class="fas fa-check-circle"></i> Simple Floral Stages</li>
-                    <li><i class="fas fa-check-circle"></i> Standard Sitting Arraangement</li>
-                    <li><i class="fas fa-check-circle"></i> Ambient Lighting</li>
-                    <li><i class="fas fa-check-circle"></i> Photography Backdrop</li>
-                    <li class="muted"><i class="fas fa-times-circle"></i> Interactive Props</li>
-                </ul>
-                <button class="btn-outline full-w">Select Plan</button>
-            </div>
-            <!-- Popular Plan -->
-            <div class="pricing-card premium glow-card" data-aos="zoom-in">
-                <div class="badge">Most Popular</div>
-                <h4 class="plan-name">Royal</h4>
-                <div class="plan-price"><h5>₹49,999<span>/event</span></h5></div>
-                <ul class="plan-features">
-                    <li><i class="fas fa-check-circle"></i> Grand Mandap & Entrances</li>
-                    <li><i class="fas fa-check-circle"></i> Premium Floral Assortments</li>
-                    <li><i class="fas fa-check-circle"></i> Intelligent Lighting Controls</li>
-                    <li><i class="fas fa-check-circle"></i> Premium Photography Backdrops</li>
-                    <li><i class="fas fa-check-circle"></i> Fog and Pyrotechnics</li>
-                </ul>
-                <button class="btn-royal full-w">Select Plan</button>
-            </div>
-            <!-- Elite Plan -->
-            <div class="pricing-card" data-aos="fade-left">
-                <h4 class="plan-name">Imperial</h4>
-                <div class="plan-price"><h5>₹99,999+<span>/event</span></h5></div>
-                <ul class="plan-features">
-                    <li><i class="fas fa-check-circle"></i> Tailor-made Theme Customization</li>
-                    <li><i class="fas fa-check-circle"></i> Imported Excoitic Flora</li>
-                    <li><i class="fas fa-check-circle"></i> High-End Audio/Visuals</li>
-                    <li><i class="fas fa-check-circle"></i> Celebrity-grade Stage Design</li>
-                    <li><i class="fas fa-check-circle"></i> VR Event Walkthrough prior to setup</li>
-                </ul>
-                <button class="btn-outline full-w">Select Plan</button>
-            </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🤖 AI Route Planner</div>
+          <div style="background:rgba(0,0,0,0.3);border-radius:var(--radius-md);padding:16px;margin-bottom:16px;border:1px solid var(--border-glass);">
+            <svg class="route-svg" viewBox="0 0 500 300" id="route-svg">
+              <!-- Background grid -->
+              <defs>
+                <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                  <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(0,200,255,0.05)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="500" height="300" fill="url(#grid)"/>
+              <!-- Roads -->
+              <line x1="0" y1="150" x2="500" y2="150" stroke="rgba(0,200,255,0.1)" stroke-width="2"/>
+              <line x1="250" y1="0" x2="250" y2="300" stroke="rgba(0,200,255,0.1)" stroke-width="2"/>
+              <line x1="0" y1="75" x2="500" y2="75" stroke="rgba(0,200,255,0.06)" stroke-width="1"/>
+              <line x1="0" y1="225" x2="500" y2="225" stroke="rgba(0,200,255,0.06)" stroke-width="1"/>
+              <line x1="125" y1="0" x2="125" y2="300" stroke="rgba(0,200,255,0.06)" stroke-width="1"/>
+              <line x1="375" y1="0" x2="375" y2="300" stroke="rgba(0,200,255,0.06)" stroke-width="1"/>
+              <!-- Routes -->
+              <polyline fill="none" stroke="rgba(0,255,136,0.7)" stroke-width="2.5" stroke-dasharray="8,4"
+                points="50,250 120,200 200,150 280,100 370,80 450,60" stroke-linecap="round"
+                style="animation: dashMove 3s linear infinite;"/>
+              <polyline fill="none" stroke="rgba(0,200,255,0.7)" stroke-width="2.5" stroke-dasharray="8,4"
+                points="450,250 380,200 310,180 240,200 170,220 80,240" stroke-linecap="round"
+                style="animation: dashMove 3s linear infinite 1.5s;"/>
+              <polyline fill="none" stroke="rgba(168,85,247,0.7)" stroke-width="2.5" stroke-dasharray="8,4"
+                points="50,50 100,100 160,130 220,160 290,170 360,150 440,120" stroke-linecap="round"
+                style="animation: dashMove 3s linear infinite 0.7s;"/>
+              <style>
+                @keyframes dashMove { from{stroke-dashoffset:100;} to{stroke-dashoffset:0;} }
+              </style>
+              <!-- Waypoints -->
+              <circle cx="50" cy="250" r="6" fill="var(--neon-green)" opacity="0.9"/>
+              <circle cx="450" cy="60" r="6" fill="var(--neon-green)" opacity="0.9"/>
+              <circle cx="450" cy="250" r="6" fill="var(--neon-blue)" opacity="0.9"/>
+              <circle cx="80" cy="240" r="6" fill="var(--neon-blue)" opacity="0.9"/>
+              <circle cx="50" cy="50" r="6" fill="var(--neon-purple)" opacity="0.9"/>
+              <circle cx="440" cy="120" r="6" fill="var(--neon-purple)" opacity="0.9"/>
+              <!-- Trucks on routes -->
+              <text x="240" y="95" style="font-size:14px;animation:truckOnRoute 4s ease-in-out infinite;">🚛</text>
+              <text x="330" y="195" style="font-size:14px;animation:truckOnRoute 4s ease-in-out infinite 2s;">🚛</text>
+              <text x="180" y="125" style="font-size:14px;animation:truckOnRoute 4s ease-in-out infinite 1s;">🚛</text>
+              <style>
+                @keyframes truckOnRoute { 0%,100%{transform:translateX(0);} 50%{transform:translateX(30px);} }
+              </style>
+            </svg>
+          </div>
+          <div class="flex gap-3">
+            <button class="btn btn-primary" style="flex:1" onclick="optimizeRoutes()">🤖 Optimize Routes</button>
+            <button class="btn btn-ghost" style="flex:1">📤 Export Plan</button>
+          </div>
         </div>
+        <div class="card">
+          <div class="card-title">📊 Route Efficiency</div>
+          <div id="route-efficiency-list"></div>
+          <div class="mt-6">
+            <div class="card-title">⚡ Optimization Stats</div>
+            <div class="grid-2 mt-4" style="grid-template-columns:1fr 1fr;">
+              <div class="admin-metric">
+                <span class="admin-metric-icon">⛽</span>
+                <div><div class="admin-metric-val neon-green">23%</div><div class="admin-metric-key">Fuel Saved</div></div>
+              </div>
+              <div class="admin-metric">
+                <span class="admin-metric-icon">⏱️</span>
+                <div><div class="admin-metric-val neon-blue">1.4h</div><div class="admin-metric-key">Time Saved</div></div>
+              </div>
+              <div class="admin-metric">
+                <span class="admin-metric-icon">🛣️</span>
+                <div><div class="admin-metric-val neon-yellow">18km</div><div class="admin-metric-key">Distance Cut</div></div>
+              </div>
+              <div class="admin-metric">
+                <span class="admin-metric-icon">🌿</span>
+                <div><div class="admin-metric-val neon-green">12kg</div><div class="admin-metric-key">CO₂ Reduced</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Smart Booking System -->
-    <section id="booking" class="section bg-light booking-section" style="position:relative;">
-        <div class="container booking-container">
-            <div class="booking-content" data-aos="fade-right">
-                <h2>Design Your Dream.</h2>
-                <p>Check availability and kickstart the journey towards an unforgettable experience.</p>
-                <div class="contact-info-list" style="margin-top:2rem;">
-                    <p><i class="fas fa-phone-alt"></i> +91 98765 43210</p>
-                    <p><i class="fas fa-envelope"></i> hello@utsavdecor.in</p>
-                    <p><i class="fas fa-map-marker-alt"></i> Connaught Place, New Delhi</p>
-                </div>
-            </div>
-            <div class="booking-form-wrapper glass-panel" data-aos="fade-left">
-                <form id="bookingForm" class="booking-form">
-                    <div class="input-group row">
-                        <div class="input-field">
-                            <label>Full Name</label>
-                            <input type="text" id="name" required placeholder="e.g. Rahul Sharma">
-                        </div>
-                        <div class="input-field">
-                            <label>Phone Number</label>
-                            <input type="tel" id="phone" required placeholder="+91">
-                        </div>
-                    </div>
-                    <div class="input-group row">
-                        <div class="input-field">
-                            <label>Event City</label>
-                            <input type="text" id="city" required placeholder="New Delhi">
-                        </div>
-                        <div class="input-field">
-                            <label>Date</label>
-                            <input type="date" id="date" required>
-                        </div>
-                    </div>
-                    <div class="input-field">
-                        <label>Event Type</label>
-                        <select id="eventType" required>
-                            <option value="">Select an option</option>
-                            <option value="wedding">Wedding / Reception</option>
-                            <option value="pre-wedding">Haldi / Mehendi</option>
-                            <option value="birthday">Birthday Party</option>
-                            <option value="corporate">Corporate Event</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-actions" style="margin-top: 1.5rem;">
-                       <button type="submit" class="btn-royal w-full" id="submitBtn">
-                           <span class="btn-text">Check Availability & Book</span>
-                           <i class="fas fa-spinner fa-spin hidden" id="spinner"></i>
-                       </button>
-                    </div>
-                    <div class="success-message hidden" id="successMsg">
-                        <i class="fas fa-check-circle"></i> Booking Request Sent Successfully! Initiating WhatsApp chat...
-                    </div>
-                </form>
-            </div>
+    <!-- ========== SECTION: SCHEDULE ========== -->
+    <section class="section" id="section-schedule">
+      <div class="section-header">
+        <div class="section-icon">⏰</div>
+        <div>
+          <div class="section-title">Collection Schedule</div>
+          <div class="section-subtitle">Real-time sweeper and truck timing per zone</div>
         </div>
+      </div>
+      <div class="grid-3" id="schedule-grid"></div>
     </section>
 
-    <!-- Trust & Testimonials -->
-    <section id="testimonials" class="section">
-        <div class="section-header" data-aos="fade-up">
-            <h2 class="section-title">Words of Love.</h2>
-            <p class="section-subtitle">Real experiences from our royal families.</p>
+    <!-- ========== SECTION: REPORT GARBAGE ========== -->
+    <section class="section" id="section-report">
+      <div class="section-header">
+        <div class="section-icon">📸</div>
+        <div>
+          <div class="section-title">Report Garbage</div>
+          <div class="section-subtitle">Submit a new garbage complaint with location and proof</div>
         </div>
-        <div class="testimonials-slider container" data-aos="zoom-in">
-            <div class="testimonial-card">
-                <div class="stars">⭐⭐⭐⭐⭐</div>
-                <p class="testimonial-text">"Utsav truly transformed our wedding into a magical wonderland. The floral mandap was breathtaking, and the lighting gave the entire venue a divine aura."</p>
-                <div class="client-info">
-                    <div class="avatar"><img src="https://i.pravatar.cc/100?img=1" alt="Ananya"></div>
-                    <div class="client-details">
-                        <h5>Ananya & Rohan</h5>
-                        <span>Jaipur, Rajasthan</span>
-                    </div>
-                </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">📋 Complaint Form</div>
+          <div class="form-group">
+            <label class="form-label">📍 Location / Area</label>
+            <input type="text" class="form-input" id="rpt-location" placeholder="e.g. Model Town, Block C">
+          </div>
+          <div class="form-group">
+            <label class="form-label">🗑️ Garbage Type</label>
+            <select class="form-select" id="rpt-type">
+              <option value="solid">Solid Waste</option>
+              <option value="liquid">Liquid Waste</option>
+              <option value="hazardous">Hazardous Material</option>
+              <option value="construction">Construction Debris</option>
+              <option value="organic">Organic Waste</option>
+              <option value="illegal">Illegal Dumping</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">⚠️ Severity Level</label>
+            <select class="form-select" id="rpt-severity">
+              <option value="low">🟢 Low - Minor littering</option>
+              <option value="medium">🟡 Moderate - Significant dump</option>
+              <option value="high">🔴 Critical - Major violation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">📝 Description</label>
+            <textarea class="form-textarea" id="rpt-desc" placeholder="Describe the garbage situation in detail..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">📸 Upload Evidence</label>
+            <div style="border:2px dashed var(--border-glass);border-radius:var(--radius-md);padding:24px;text-align:center;cursor:pointer;transition:all 0.3s ease;" onmouseenter="this.style.borderColor='var(--neon-blue)'" onmouseleave="this.style.borderColor='var(--border-glass)'">
+              <div style="font-size:32px;margin-bottom:8px;">📷</div>
+              <div style="font-size:13px;color:var(--text-secondary);">Click to upload or drag & drop</div>
+              <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">JPG, PNG up to 10MB</div>
             </div>
-            <!-- More easily handled via smooth scroll or just grid since this is html -->
-            <div class="testimonial-card">
-                <div class="stars">⭐⭐⭐⭐⭐</div>
-                <p class="testimonial-text">"The Diwali decor in our corporate office looked surreal. The blend of traditional marigolds and modern smart lights impressed everyone."</p>
-                <div class="client-info">
-                    <div class="avatar"><img src="https://i.pravatar.cc/100?img=33" alt="Vikram"></div>
-                    <div class="client-details">
-                        <h5>Vikram Singh</h5>
-                        <span>Mumbai, Maharashtra</span>
-                    </div>
-                </div>
-            </div>
+          </div>
+          <div class="flex gap-3">
+            <button class="btn btn-primary" style="flex:1" onclick="submitReport()">📤 Submit Report</button>
+            <button class="btn btn-red" style="flex:1" onclick="submitPoliceReport()">🚓 Report to Police</button>
+          </div>
         </div>
+        <div class="card">
+          <div class="card-title">📊 Recent Reports</div>
+          <div id="recent-reports-list" style="max-height:480px;overflow-y:auto;"></div>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer id="footer">
-        <div class="container footer-content">
-            <div class="footer-brand">
-                <h2>Utsav<span>.</span></h2>
-                <p>Bringing royal festivity and modern elegance to your most cherished moments.</p>
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                </div>
-            </div>
-            <div class="footer-links">
-                <h4>Quick Links</h4>
-                <a href="#services">Services</a>
-                <a href="#gallery">Gallery</a>
-                <a href="#pricing">Packages</a>
-                <a href="#booking">Bookings</a>
-            </div>
-            <div class="footer-contact">
-                <h4>Newsletter</h4>
-                <p>Get tips for your next big event.</p>
-                <div class="newsletter-box">
-                    <input type="email" placeholder="Your Email">
-                    <button><i class="fas fa-paper-plane"></i></button>
-                </div>
-            </div>
+    <!-- ========== SECTION: GARBAGE INTELLIGENCE ========== -->
+    <section class="section" id="section-intelligence">
+      <div class="section-header">
+        <div class="section-icon">🧠</div>
+        <div>
+          <div class="section-title">Garbage Intelligence</div>
+          <div class="section-subtitle">AI-powered analysis of garbage levels across all zones</div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Utsav Event Decorations. All Rights Reserved.</p>
+      </div>
+      <div class="grid-2 mb-6">
+        <div class="card">
+          <div class="card-title">🗺️ Zone Garbage Levels</div>
+          <div id="garbage-levels-list" style="max-height:340px;overflow-y:auto;"></div>
         </div>
-    </footer>
+        <div class="card">
+          <div class="card-title">📈 Garbage Trend Analysis</div>
+          <div class="chart-container"><canvas id="chart-trend"></canvas></div>
+          <div class="grid-3 mt-4" style="grid-template-columns:repeat(3,1fr);gap:8px;">
+            <div style="text-align:center;padding:10px;background:rgba(0,255,136,0.08);border-radius:8px;">
+              <div style="font-size:18px;font-weight:800;color:var(--neon-green);font-family:'Orbitron',sans-serif;" id="intel-clean-count">8</div>
+              <div style="font-size:10px;color:var(--text-dim);">🟢 Clean</div>
+            </div>
+            <div style="text-align:center;padding:10px;background:rgba(255,204,0,0.08);border-radius:8px;">
+              <div style="font-size:18px;font-weight:800;color:var(--neon-yellow);font-family:'Orbitron',sans-serif;" id="intel-mod-count">9</div>
+              <div style="font-size:10px;color:var(--text-dim);">🟡 Moderate</div>
+            </div>
+            <div style="text-align:center;padding:10px;background:rgba(255,51,102,0.08);border-radius:8px;">
+              <div style="font-size:18px;font-weight:800;color:var(--neon-red);font-family:'Orbitron',sans-serif;" id="intel-crit-count">7</div>
+              <div style="font-size:10px;color:var(--text-dim);">🔴 Critical</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🤖 AI Predictions & Recommendations</div>
+        <div id="ai-recommendations" class="grid-3"></div>
+      </div>
+    </section>
 
-    <!-- GSAP & Plugins -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <!-- AOS JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <!-- Custom Scripts -->
-    <script src="script.js"></script>
+    <!-- ========== SECTION: REPORT HISTORY ========== -->
+    <section class="section" id="section-history">
+      <div class="section-header">
+        <div class="section-icon">📋</div>
+        <div>
+          <div class="section-title">Report History</div>
+          <div class="section-subtitle">All garbage reports and complaints log</div>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:10px;">
+          <select class="form-select" style="width:auto;padding:8px 14px;" id="history-filter" onchange="filterHistory()">
+            <option value="all">All Reports</option>
+            <option value="pending">Pending</option>
+            <option value="assigned">Assigned</option>
+            <option value="resolved">Resolved</option>
+          </select>
+          <button class="btn btn-ghost btn-sm">📤 Export CSV</button>
+        </div>
+      </div>
+      <div class="card">
+        <table class="data-table" id="history-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Location</th><th>Type</th><th>Severity</th><th>Status</th><th>Assigned To</th><th>Time</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== SECTION: USER PROFILE ========== -->
+    <section class="section" id="section-profile">
+      <div class="section-header">
+        <div class="section-icon">👤</div>
+        <div><div class="section-title">User Profile</div><div class="section-subtitle">Account details and performance metrics</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card text-center">
+          <div class="profile-avatar">👨‍💼</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:18px;font-weight:700;">Muhammad Ali Raza</div>
+          <div style="color:var(--text-secondary);font-size:13px;margin-top:4px;">Senior Waste Management Officer</div>
+          <div style="margin:16px 0;display:flex;justify-content:center;gap:8px;">
+            <span class="badge badge-green">✅ Verified</span>
+            <span class="badge badge-blue">🏛️ Gov. Official</span>
+            <span class="badge badge-purple">⭐ Level 5</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px;">
+            <div style="background:rgba(0,255,136,0.08);border-radius:8px;padding:12px;">
+              <div style="font-family:'Orbitron',monospace;font-size:18px;font-weight:800;color:var(--neon-green);">247</div>
+              <div style="font-size:10px;color:var(--text-dim);">Reports Filed</div>
+            </div>
+            <div style="background:rgba(0,200,255,0.08);border-radius:8px;padding:12px;">
+              <div style="font-family:'Orbitron',monospace;font-size:18px;font-weight:800;color:var(--neon-blue);">189</div>
+              <div style="font-size:10px;color:var(--text-dim);">Resolved</div>
+            </div>
+            <div style="background:rgba(255,204,0,0.08);border-radius:8px;padding:12px;">
+              <div style="font-family:'Orbitron',monospace;font-size:18px;font-weight:800;color:var(--neon-yellow);">94%</div>
+              <div style="font-size:10px;color:var(--text-dim);">Rate</div>
+            </div>
+          </div>
+          <div class="mt-6 flex gap-3" style="justify-content:center;">
+            <button class="btn btn-primary btn-sm">✏️ Edit Profile</button>
+            <button class="btn btn-ghost btn-sm">🔐 Security</button>
+          </div>
+        </div>
+        <div>
+          <div class="card mb-4">
+            <div class="card-title">📋 Account Information</div>
+            <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" value="Muhammad Ali Raza"></div>
+            <div class="form-group"><label class="form-label">Employee ID</label><input type="text" class="form-input" value="WMO-2024-1147" readonly style="opacity:0.6;"></div>
+            <div class="form-group"><label class="form-label">Department</label><input type="text" class="form-input" value="Waste Management Division"></div>
+            <div class="form-group"><label class="form-label">Zone Assignment</label><input type="text" class="form-input" value="Model Town, Gulberg, DHA"></div>
+            <button class="btn btn-primary">💾 Save Changes</button>
+          </div>
+          <div class="card">
+            <div class="card-title">🏆 Achievements</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px;">
+              <div style="text-align:center;padding:12px;background:rgba(255,204,0,0.1);border-radius:8px;border:1px solid rgba(255,204,0,0.2);">
+                <div style="font-size:24px;">🥇</div><div style="font-size:10px;color:var(--neon-yellow);margin-top:4px;">Top Reporter</div>
+              </div>
+              <div style="text-align:center;padding:12px;background:rgba(0,255,136,0.1);border-radius:8px;border:1px solid rgba(0,255,136,0.2);">
+                <div style="font-size:24px;">🌿</div><div style="font-size:10px;color:var(--neon-green);margin-top:4px;">Eco Warrior</div>
+              </div>
+              <div style="text-align:center;padding:12px;background:rgba(0,200,255,0.1);border-radius:8px;border:1px solid rgba(0,200,255,0.2);">
+                <div style="font-size:24px;">⚡</div><div style="font-size:10px;color:var(--neon-blue);margin-top:4px;">Fast Responder</div>
+              </div>
+              <div style="text-align:center;padding:12px;background:rgba(168,85,247,0.1);border-radius:8px;border:1px solid rgba(168,85,247,0.2);">
+                <div style="font-size:24px;">🚓</div><div style="font-size:10px;color:var(--neon-purple);margin-top:4px;">Law Enforcer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION: RESTRICTION ZONES ========== -->
+    <section class="section" id="section-restriction">
+      <div class="section-header">
+        <div class="section-icon">🚫</div>
+        <div><div class="section-title">Restriction System</div><div class="section-subtitle">No-dump zones with automated monitoring and alerts</div></div>
+        <div style="margin-left:auto;">
+          <button class="btn btn-red" onclick="addRestriction()">➕ Add Zone</button>
+        </div>
+      </div>
+      <div class="police-alert-banner">
+        <div class="police-alert-icon">🚨</div>
+        <div class="police-alert-text">
+          <h3>ACTIVE RESTRICTION MONITORING</h3>
+          <p>3 violations detected today · Automatic police alerts enabled · Camera surveillance active in all zones</p>
+        </div>
+        <span class="badge badge-red" style="margin-left:auto;">🔴 LIVE</span>
+      </div>
+      <div id="restriction-zones-list"></div>
+    </section>
+
+    <!-- ========== SECTION: POLICE REPORTING ========== -->
+    <section class="section" id="section-police">
+      <div class="section-header">
+        <div class="section-icon">🚓</div>
+        <div><div class="section-title">Police Reporting System</div><div class="section-subtitle">Automated and manual violation reports to law enforcement</div></div>
+      </div>
+      <div class="police-alert-banner">
+        <div class="police-alert-icon">🚨</div>
+        <div class="police-alert-text">
+          <h3>⚡ AUTO-ALERT ACTIVE: 2 CRITICAL CASES PENDING</h3>
+          <p>Garbage level exceeded 80% threshold — Police notification sent automatically at 01:07 AM</p>
+        </div>
+        <button class="btn btn-red" onclick="sendPoliceAlert()">🚓 Alert Police Now</button>
+      </div>
+      <div class="grid-2 mb-6">
+        <div class="card">
+          <div class="card-title">🚓 Send Police Report</div>
+          <div class="form-group"><label class="form-label">📍 Violation Location</label><input type="text" class="form-input" id="pol-loc" placeholder="Block C, Model Town"></div>
+          <div class="form-group"><label class="form-label">🗑️ Garbage Level (%)</label>
+            <input type="range" style="width:100%;accent-color:var(--neon-red);" min="0" max="100" value="85" id="pol-level" oninput="document.getElementById('pol-level-val').textContent=this.value+'%'">
+            <div style="text-align:right;font-family:'Orbitron',monospace;color:var(--neon-red);font-size:14px;margin-top:4px;" id="pol-level-val">85%</div>
+          </div>
+          <div class="form-group"><label class="form-label">📸 Evidence Type</label>
+            <select class="form-select" id="pol-evidence">
+              <option>📷 Camera Photo</option>
+              <option>📹 Video Recording</option>
+              <option>🛰️ Satellite Image</option>
+              <option>👁️ Eyewitness Report</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">📝 Violation Details</label><textarea class="form-textarea" id="pol-details" placeholder="Describe the violation..."></textarea></div>
+          <div class="flex gap-3">
+            <button class="btn btn-red" style="flex:1" onclick="sendPoliceAlert()">🚓 Send to Police</button>
+            <button class="btn btn-yellow" style="flex:1;border-color:var(--neon-yellow);color:var(--neon-yellow);" onclick="saveForLater()">📁 Save Evidence</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📋 Police Reports Log</div>
+          <div id="police-reports-log" style="max-height:400px;overflow-y:auto;"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📊 Auto-Alert Statistics</div>
+        <div class="grid-4">
+          <div class="admin-metric"><span>🚓</span><div><div class="admin-metric-val neon-red">24</div><div class="admin-metric-key">Reports Sent</div></div></div>
+          <div class="admin-metric"><span>⚡</span><div><div class="admin-metric-val neon-yellow">18</div><div class="admin-metric-key">Auto Alerts</div></div></div>
+          <div class="admin-metric"><span>✅</span><div><div class="admin-metric-val neon-green">16</div><div class="admin-metric-key">Actioned</div></div></div>
+          <div class="admin-metric"><span>⏱️</span><div><div class="admin-metric-val neon-blue">8min</div><div class="admin-metric-key">Avg Response</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION: VIOLATION TRACKING ========== -->
+    <section class="section" id="section-violations">
+      <div class="section-header">
+        <div class="section-icon">⚠️</div>
+        <div><div class="section-title">Violation Tracking</div><div class="section-subtitle">All recorded dumping violations and penalties</div></div>
+        <div style="margin-left:auto;">
+          <span class="badge badge-red pulse">🔴 <span id="viol-count">13</span> Active Violations</span>
+        </div>
+      </div>
+      <div class="card mb-4">
+        <div class="chart-container"><canvas id="chart-violations"></canvas></div>
+      </div>
+      <div class="grid-3" id="violations-grid"></div>
+    </section>
+
+    <!-- ========== SECTION: WASTE REDUCTION ========== -->
+    <section class="section" id="section-reduction">
+      <div class="section-header">
+        <div class="section-icon">♻️</div>
+        <div><div class="section-title">Garbage Reduction</div><div class="section-subtitle">Community waste reduction programs and initiatives</div></div>
+      </div>
+      <div class="grid-4 mb-6">
+        <div class="stat-card green"><div class="stat-emoji">♻️</div><div class="stat-value">68%</div><div class="stat-label">Recycling Rate</div></div>
+        <div class="stat-card blue"><div class="stat-emoji">🍃</div><div class="stat-value">240</div><div class="stat-label">Compost Tons/mo</div></div>
+        <div class="stat-card yellow"><div class="stat-emoji">⬇️</div><div class="stat-value">32%</div><div class="stat-label">Landfill Reduction</div></div>
+        <div class="stat-card red"><div class="stat-emoji">🚫</div><div class="stat-value">-47</div><div class="stat-label">Illegal Dumps</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">♻️ Waste Segregation Progress</div>
+          <div class="progress-wrap"><div class="progress-header"><span>🟢 Organic Waste</span><span>72%</span></div><div class="progress-bar"><div class="progress-fill green" style="width:72%"></div></div></div>
+          <div class="progress-wrap"><div class="progress-header"><span>🔵 Recyclables</span><span>68%</span></div><div class="progress-bar"><div class="progress-fill blue" style="width:68%"></div></div></div>
+          <div class="progress-wrap"><div class="progress-header"><span>🟡 Paper/Cardboard</span><span>55%</span></div><div class="progress-bar"><div class="progress-fill yellow" style="width:55%"></div></div></div>
+          <div class="progress-wrap"><div class="progress-header"><span>🔴 Hazardous</span><span>23%</span></div><div class="progress-bar"><div class="progress-fill red" style="width:23%"></div></div></div>
+          <div class="progress-wrap"><div class="progress-header"><span>⚫ General Waste</span><span>48%</span></div><div class="progress-bar"><div class="progress-fill blue" style="width:48%"></div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">🍃 Composting Program</div>
+          <div class="chart-container"><canvas id="chart-composting"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION: AWARENESS ========== -->
+    <section class="section" id="section-awareness">
+      <div class="section-header">
+        <div class="section-icon">📢</div>
+        <div><div class="section-title">Awareness Hub</div><div class="section-subtitle">Public education and waste management campaigns</div></div>
+      </div>
+      <div class="grid-4 mb-6">
+        <div class="awareness-card">
+          <div class="awareness-icon">♻️</div>
+          <div class="awareness-title">Waste Segregation</div>
+          <div class="awareness-desc">Learn to separate organic, recyclable, and hazardous waste to boost recycling rates citywide.</div>
+        </div>
+        <div class="awareness-card">
+          <div class="awareness-icon">🍃</div>
+          <div class="awareness-title">Home Composting</div>
+          <div class="awareness-desc">Convert kitchen and garden waste into nutrient-rich compost. Reduce landfill pressure by up to 40%.</div>
+        </div>
+        <div class="awareness-card">
+          <div class="awareness-icon">🚫</div>
+          <div class="awareness-title">No Illegal Dumping</div>
+          <div class="awareness-desc">Dumping garbage in restricted zones is illegal. Violations attract fines up to Rs. 50,000.</div>
+        </div>
+        <div class="awareness-card">
+          <div class="awareness-icon">💧</div>
+          <div class="awareness-title">Water Safety</div>
+          <div class="awareness-desc">Improper waste disposal contaminates water sources. Use designated bins and collection points.</div>
+        </div>
+        <div class="awareness-card">
+          <div class="awareness-icon">🌱</div>
+          <div class="awareness-title">Plant a Tree</div>
+          <div class="awareness-desc">Help counter carbon emissions from decomposing waste by participating in city greening drives.</div>
+        </div>
+        <div class="awareness-card">
+          <div class="awareness-icon">📱</div>
+          <div class="awareness-title">Report & Earn</div>
+          <div class="awareness-desc">Report illegal dumps via CleanSphere AI and earn civic points redeemable for city services.</div>
+        </div>
+        <div class="awareness-card">
+          <div class="awareness-icon">🏫</div>
+          <div class="awareness-title">School Programs</div>
+          <div class="awareness-desc">CleanSphere partners with 120 schools to educate the next generation of environmental stewards.</div>
+        </div>
+        <div class="awareness-card">
+          <div class="awareness-icon">🌍</div>
+          <div class="awareness-title">Net Zero Goal</div>
+          <div class="awareness-desc">Our city targets net-zero waste by 2030. Every report you file brings us closer to that goal.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📊 Campaign Performance</div>
+        <div class="chart-container"><canvas id="chart-awareness"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION: CLEANLINESS SCORE ========== -->
+    <section class="section" id="section-score">
+      <div class="section-header">
+        <div class="section-icon">🏆</div>
+        <div><div class="section-title">Cleanliness Score</div><div class="section-subtitle">City-wide environmental health metrics</div></div>
+      </div>
+      <div class="grid-2 mb-6">
+        <div class="card text-center">
+          <div class="card-title">🏆 Overall City Score</div>
+          <div class="score-ring">
+            <svg viewBox="0 0 160 160">
+              <circle class="score-ring-bg" cx="80" cy="80" r="72"/>
+              <circle class="score-ring-fill" cx="80" cy="80" r="72" id="score-ring-path" style="stroke-dashoffset:135;"/>
+            </svg>
+            <div class="score-value">
+              <div class="score-num" id="city-score">70</div>
+              <div class="score-total">/100</div>
+            </div>
+          </div>
+          <div style="font-size:18px;font-weight:700;color:var(--neon-green);margin-bottom:8px;">Good</div>
+          <div style="font-size:12px;color:var(--text-secondary);">City is performing well with room for improvement in DHA and Township areas.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📍 Zone-wise Scores</div>
+          <div id="zone-scores-list"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📈 Historical Cleanliness Trend</div>
+        <div class="chart-container"><canvas id="chart-score-trend"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION: ADMIN DASHBOARD ========== -->
+    <section class="section" id="section-admin">
+      <div class="section-header">
+        <div class="section-icon">⚙️</div>
+        <div><div class="section-title">Admin Command Center</div><div class="section-subtitle">System-wide analytics, controls, and management</div></div>
+      </div>
+      <div class="grid-4 mb-6">
+        <div class="admin-metric"><span>🚛</span><div><div class="admin-metric-val neon-green">8</div><div class="admin-metric-key">Trucks Active</div></div></div>
+        <div class="admin-metric"><span>👥</span><div><div class="admin-metric-val neon-blue">34</div><div class="admin-metric-key">Staff Online</div></div></div>
+        <div class="admin-metric"><span>📋</span><div><div class="admin-metric-val neon-yellow">247</div><div class="admin-metric-key">Reports Today</div></div></div>
+        <div class="admin-metric"><span>✅</span><div><div class="admin-metric-val neon-green">189</div><div class="admin-metric-key">Resolved</div></div></div>
+      </div>
+      <div class="grid-2 mb-6">
+        <div class="card">
+          <div class="card-title">📊 Daily Operations Overview</div>
+          <div class="chart-container"><canvas id="chart-admin-ops"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-title">🗺️ Zone Performance Heatmap</div>
+          <div class="chart-container"><canvas id="chart-admin-heat"></canvas></div>
+        </div>
+      </div>
+      <div class="card mb-4">
+        <div class="card-title">⚙️ System Controls</div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;">
+          <button class="btn btn-primary" onclick="showNotification('⚙️','System','All trucks dispatched successfully','info')">🚛 Dispatch All Trucks</button>
+          <button class="btn btn-blue" onclick="showNotification('📡','Broadcast','Emergency alert sent to all zones','alert')">📡 Broadcast Alert</button>
+          <button class="btn btn-ghost" onclick="showNotification('♻️','Schedule','Collection schedules updated','info')">⏰ Update Schedules</button>
+          <button class="btn btn-red" onclick="triggerEmergency()">🚨 Emergency Protocol</button>
+          <button class="btn btn-ghost" onclick="showNotification('📄','Export','Data exported successfully','info')">📤 Export Data</button>
+          <button class="btn btn-ghost">🔒 Lock System</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 System Activity Log</div>
+        <div id="admin-activity-log" style="max-height:260px;overflow-y:auto;font-family:'JetBrains Mono',monospace;font-size:12px;"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Notifications panel -->
+<div id="notifications-panel"></div>
+
+<script>
+/* ============================================================
+   DATA STORE
+   ============================================================ */
+const DB = {
+  trucks: [
+    { id: 'TRK-001', name: 'Alpha Sweeper', route: 'Model Town → Gulberg', status: 'moving', progress: 65, driver: 'Asad Khan', speed: 34, area: 'Model Town', collected: 2.4, capacity: 4, x: 22, y: 18 },
+    { id: 'TRK-002', name: 'Beta Cleaner', route: 'DHA → Johar Town', status: 'cleaning', progress: 80, driver: 'Bilal Ahmed', speed: 0, area: 'DHA', collected: 3.1, capacity: 4, x: 68, y: 28 },
+    { id: 'TRK-003', name: 'Gamma Hauler', route: 'Township → Model Town', status: 'moving', progress: 45, driver: 'Kamran Ali', speed: 28, area: 'Township', collected: 1.8, capacity: 5, x: 30, y: 72 },
+    { id: 'TRK-004', name: 'Delta Force', route: 'Gulberg → DHA', status: 'assigned', progress: 10, driver: 'Usman Mir', speed: 0, area: 'Depot', collected: 0, capacity: 4, x: 55, y: 52 },
+    { id: 'TRK-005', name: 'Echo Ranger', route: 'Johar → Gulberg', status: 'completed', progress: 100, driver: 'Rashid Bhai', speed: 0, area: 'Gulberg', collected: 4.0, capacity: 4, x: 44, y: 22 },
+    { id: 'TRK-006', name: 'Foxtrot Heavy', route: 'Township → DHA', status: 'moving', progress: 55, driver: 'Naveed Shah', speed: 41, area: 'Township', collected: 2.2, capacity: 6, x: 18, y: 55 },
+    { id: 'TRK-007', name: 'Golf Bin', route: 'Model Town → Johar', status: 'moving', progress: 70, driver: 'Adeel Chaudhry', speed: 22, area: 'Model Town', collected: 2.9, capacity: 4, x: 78, y: 14 },
+    { id: 'TRK-008', name: 'Hotel Sweep', route: 'Gulberg → Township', status: 'cleaning', progress: 90, driver: 'Faisal Hayat', speed: 0, area: 'Gulberg', collected: 3.6, capacity: 4, x: 60, y: 68 },
+  ],
+  garbagePoints: [
+    { id: 'G001', zone: 'Model Town Block A', level: 87, type: 'critical', x: 25, y: 14, time: '13 mins ago' },
+    { id: 'G002', zone: 'Gulberg III Market', level: 45, type: 'moderate', x: 52, y: 48, time: '27 mins ago' },
+    { id: 'G003', zone: 'DHA Phase 5 Gate', level: 92, type: 'critical', x: 72, y: 24, time: '5 mins ago' },
+    { id: 'G004', zone: 'Township Bazar', level: 30, type: 'clean', x: 28, y: 75, time: '1 hr ago' },
+    { id: 'G005', zone: 'Johar Town F-Block', level: 78, type: 'moderate', x: 46, y: 34, time: '18 mins ago' },
+    { id: 'G006', zone: 'Liberty Market', level: 64, type: 'moderate', x: 60, y: 40, time: '42 mins ago' },
+    { id: 'G007', zone: 'Thokar Niaz Baig', level: 95, type: 'critical', x: 15, y: 88, time: '2 mins ago' },
+    { id: 'G008', zone: 'Faisal Town', level: 55, type: 'moderate', x: 82, y: 55, time: '30 mins ago' },
+  ],
+  dustbins: [
+    { id: 'D001', area: 'Model Town Park', x: 34, y: 10 },
+    { id: 'D002', area: 'Gulberg Main Blvd', x: 58, y: 32 },
+    { id: 'D003', area: 'DHA Commercial', x: 75, y: 40 },
+    { id: 'D004', area: 'Johar Town D', x: 38, y: 18 },
+    { id: 'D005', area: 'Township C Block', x: 22, y: 60 },
+    { id: 'D006', area: 'Liberty Chowk', x: 48, y: 58 },
+  ],
+  restrictedZones: [
+    { id: 'R001', name: 'Civil Hospital Entrance', status: 'violated', x: 42, y: 42, violations: 3 },
+    { id: 'R002', name: 'High Court Complex', status: 'clear', x: 66, y: 58, violations: 0 },
+    { id: 'R003', name: 'Lahore Airport Road', status: 'violated', x: 80, y: 80, violations: 1 },
+  ],
+  cleanedZones: [
+    { id: 'C001', name: 'Model Town Park', x: 30, y: 20 },
+    { id: 'C002', name: 'Gulberg Phase 1', x: 64, y: 44 },
+  ],
+  schedules: [
+    { area: 'Model Town', sweeper: '6:00–8:00 AM', truck: '9:00–11:00 AM', status: 'completed', nextSweeper: 1440, nextTruck: 480 },
+    { area: 'Gulberg III', sweeper: '7:00–9:00 AM', truck: '10:00–12:00 PM', status: 'upcoming', nextSweeper: 360, nextTruck: 180 },
+    { area: 'DHA Phase 5', sweeper: '5:30–7:30 AM', truck: '8:00–10:00 AM', status: 'completed', nextSweeper: 1530, nextTruck: 1380 },
+    { area: 'Johar Town', sweeper: '8:00–10:00 AM', truck: '11:00 AM–1:00 PM', status: 'active', nextSweeper: 60, nextTruck: 0 },
+    { area: 'Township', sweeper: '6:30–8:30 AM', truck: '9:30–11:30 AM', status: 'completed', nextSweeper: 1470, nextTruck: 1410 },
+    { area: 'Faisal Town', sweeper: '9:00–11:00 AM', truck: '12:00–2:00 PM', status: 'upcoming', nextSweeper: 120, nextTruck: 300 },
+  ],
+  reports: [
+    { id: 'RPT-4521', location: 'Model Town Block C', type: 'Solid Waste', severity: 'high', status: 'assigned', truck: 'TRK-001', time: '01:02 AM' },
+    { id: 'RPT-4520', location: 'Gulberg III Main Blvd', type: 'Illegal Dumping', severity: 'high', status: 'pending', truck: '—', time: '12:48 AM' },
+    { id: 'RPT-4519', location: 'DHA Phase 5', type: 'Construction Debris', severity: 'medium', status: 'resolved', truck: 'TRK-002', time: '12:30 AM' },
+    { id: 'RPT-4518', location: 'Johar Town F-Block', type: 'Organic Waste', severity: 'low', status: 'resolved', truck: 'TRK-005', time: '11:55 PM' },
+    { id: 'RPT-4517', location: 'Township Bazar', type: 'Liquid Waste', severity: 'medium', status: 'assigned', truck: 'TRK-003', time: '11:40 PM' },
+    { id: 'RPT-4516', location: 'Liberty Market', type: 'Solid Waste', severity: 'high', status: 'pending', truck: '—', time: '11:20 PM' },
+  ],
+  violations: [
+    { id: 'VIO-312', location: 'Civil Hospital Gate', zone: 'Restricted', level: 92, status: 'critical', reported: '12:55 AM', policeAlert: true },
+    { id: 'VIO-311', location: 'Airport Road Side', zone: 'Restricted', level: 85, status: 'critical', reported: '12:40 AM', policeAlert: true },
+    { id: 'VIO-310', location: 'High Court Rear', zone: 'No-dump', level: 70, status: 'warning', reported: '12:10 AM', policeAlert: false },
+    { id: 'VIO-309', location: 'DHA Main Gate', zone: 'Restricted', level: 88, status: 'critical', reported: '11:50 PM', policeAlert: true },
+    { id: 'VIO-308', location: 'Model Town Park', zone: 'Green Zone', level: 60, status: 'warning', reported: '11:30 PM', policeAlert: false },
+    { id: 'VIO-307', location: 'Gulberg II Lane', zone: 'No-dump', level: 75, status: 'warning', reported: '10:55 PM', policeAlert: false },
+  ],
+  policeReports: [
+    { id: 'POL-089', location: 'Civil Hospital Gate', level: 92, status: 'dispatched', time: '12:56 AM', officer: 'SHO Iqbal' },
+    { id: 'POL-088', location: 'Airport Road', level: 85, status: 'in-progress', time: '12:41 AM', officer: 'ASI Jameel' },
+    { id: 'POL-087', location: 'DHA Main Gate', level: 88, status: 'resolved', time: 'Yesterday', officer: 'SI Tariq' },
+  ],
+  zoneScores: [
+    { zone: 'Model Town', score: 78, trend: '+3' },
+    { zone: 'Gulberg', score: 85, trend: '+5' },
+    { zone: 'DHA', score: 62, trend: '-2' },
+    { zone: 'Johar Town', score: 73, trend: '+1' },
+    { zone: 'Township', score: 58, trend: '-4' },
+    { zone: 'Faisal Town', score: 80, trend: '+2' },
+  ],
+};
+
+/* ============================================================
+   INIT SEQUENCE
+   ============================================================ */
+const initLogs = [
+  { icon: '🚛', text: 'Connecting multi-truck network...', status: 'OK' },
+  { icon: '🗑️', text: 'Scanning garbage zones...', status: 'FOUND 47' },
+  { icon: '🪣', text: 'Mapping dustbins across city...', status: 'OK' },
+  { icon: '📡', text: 'Loading real-time map...', status: 'LIVE' },
+  { icon: '🧹', text: 'Syncing collection schedules...', status: 'OK' },
+  { icon: '🚨', text: 'Activating alert system...', status: 'ARMED' },
+  { icon: '🤖', text: 'AI garbage intelligence online...', status: 'READY' },
+  { icon: '🚓', text: 'Police reporting module linked...', status: 'SECURE' },
+];
+
+function startInit() {
+  document.getElementById('splash-screen').classList.add('fade-out');
+  setTimeout(() => {
+    document.getElementById('splash-screen').style.display = 'none';
+    document.getElementById('init-screen').classList.add('active');
+    runInitSequence();
+  }, 800);
+}
+
+function runInitSequence() {
+  const container = document.getElementById('log-container');
+  const bar = document.getElementById('init-bar');
+  const pct = document.getElementById('init-pct');
+  const label = document.getElementById('init-step-label');
+  let i = 0;
+
+  function nextLog() {
+    if (i >= initLogs.length) {
+      setTimeout(finishInit, 600);
+      return;
+    }
+    const log = initLogs[i];
+    const div = document.createElement('div');
+    div.className = 'log-line';
+    div.style.animationDelay = '0s';
+    div.innerHTML = `<span class="log-icon">${log.icon}</span><span class="log-text">${log.text}</span><span class="log-status">[${log.status}]</span>`;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+    
+    const progress = Math.round(((i + 1) / initLogs.length) * 100);
+    bar.style.width = progress + '%';
+    pct.textContent = progress + '%';
+    label.textContent = log.text;
+    i++;
+    setTimeout(nextLog, 350);
+  }
+  nextLog();
+}
+
+function finishInit() {
+  document.getElementById('init-step-label').textContent = '✔ System Active';
+  document.getElementById('init-bar').style.width = '100%';
+  document.getElementById('init-pct').textContent = '100%';
+  document.getElementById('init-success').classList.add('show');
+  setTimeout(launchApp, 1200);
+}
+
+function launchApp() {
+  document.getElementById('init-screen').classList.add('fade-out');
+  setTimeout(() => {
+    document.getElementById('init-screen').style.display = 'none';
+    document.getElementById('app').classList.add('active');
+    initApp();
+  }, 800);
+}
+
+/* ============================================================
+   APP INIT
+   ============================================================ */
+function initApp() {
+  startClock();
+  initFloatingEmojis();
+  initCharts();
+  renderTrucks();
+  renderMapMarkers();
+  renderSchedule();
+  renderRecentReports();
+  renderReportHistory();
+  renderGarbageLevels();
+  renderViolations();
+  renderPoliceLog();
+  renderRestrictionZones();
+  renderZoneScores();
+  renderRouteEfficiency();
+  renderAIRecommendations();
+  renderAdminLog();
+  renderDashboardAlerts();
+  renderDashboardTruckFeed();
+  startRealTimeEngine();
+  
+  // Initial notification
+  setTimeout(() => showNotification('🚛', 'System Online', 'All 8 trucks connected. Real-time monitoring active.', 'info'), 500);
+  setTimeout(() => showNotification('🚨', 'Critical Alert', 'Garbage level 95% at Thokar Niaz Baig', 'alert'), 2500);
+  setTimeout(() => showNotification('🚓', 'Auto Alert', 'Police notified for Civil Hospital Gate violation', 'alert'), 5000);
+}
+
+/* ============================================================
+   CLOCK
+   ============================================================ */
+function startClock() {
+  function tick() {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2,'0');
+    const m = String(now.getMinutes()).padStart(2,'0');
+    const s = String(now.getSeconds()).padStart(2,'0');
+    document.getElementById('topbar-clock').textContent = `${h}:${m}:${s}`;
+  }
+  tick(); setInterval(tick, 1000);
+}
+
+/* ============================================================
+   FLOATING EMOJIS
+   ============================================================ */
+function initFloatingEmojis() {
+  const emojis = ['🚛','🗑️','🚨','♻️','⏰','🪣','🌿','🧹'];
+  const container = document.getElementById('float-emojis');
+  for (let i = 0; i < 16; i++) {
+    const el = document.createElement('div');
+    el.className = 'float-emoji';
+    el.textContent = emojis[i % emojis.length];
+    el.style.setProperty('--dur', (12 + Math.random() * 18) + 's');
+    el.style.setProperty('--delay', (-Math.random() * 20) + 's');
+    el.style.left = (Math.random() * 100) + '%';
+    container.appendChild(el);
+  }
+}
+
+/* ============================================================
+   SECTION NAVIGATION
+   ============================================================ */
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const section = document.getElementById('section-' + id);
+  if (section) section.classList.add('active');
+  const nav = document.getElementById('nav-' + id);
+  if (nav) nav.classList.add('active');
+
+  // Special init for map
+  if (id === 'map') { setTimeout(renderMapMarkers, 100); }
+  if (id === 'score') { animateScoreRing(); }
+}
+
+/* ============================================================
+   MAP SYSTEM
+   ============================================================ */
+const mapFilters = new Set(['trucks','garbage','dustbin','restricted','clean']);
+
+function toggleFilter(btn) {
+  const f = btn.dataset.filter;
+  if (mapFilters.has(f)) { mapFilters.delete(f); btn.classList.remove('active-filter'); btn.style.opacity='0.5'; }
+  else { mapFilters.add(f); btn.classList.add('active-filter'); btn.style.opacity='1'; }
+  renderMapMarkers();
+}
+
+function renderMapMarkers() {
+  const container = document.getElementById('map-markers');
+  container.innerHTML = '';
+
+  if (mapFilters.has('trucks')) {
+    DB.trucks.forEach(t => {
+      const el = document.createElement('div');
+      el.className = 'map-marker truck';
+      el.style.left = t.x + '%'; el.style.top = t.y + '%';
+      el.innerHTML = `<span class="map-marker-icon">🚛</span>`;
+      el.title = t.name;
+      el.onclick = (e) => { e.stopPropagation(); showMapPopup(e, 'truck', t); };
+      container.appendChild(el);
+    });
+  }
+
+  if (mapFilters.has('garbage')) {
+    DB.garbagePoints.forEach(g => {
+      const icon = g.type === 'critical' ? '🗑️' : g.type === 'moderate' ? '🗑️' : '🗑️';
+      const el = document.createElement('div');
+      el.className = 'map-marker garbage';
+      el.style.left = g.x + '%'; el.style.top = g.y + '%';
+      el.innerHTML = `<span class="map-marker-icon" style="filter:drop-shadow(0 0 6px ${g.type==='critical'?'rgba(255,51,102,0.9)':g.type==='moderate'?'rgba(255,204,0,0.8)':'rgba(0,255,136,0.7)'})">${g.type==='critical'?'⚠️':icon}</span>`;
+      el.onclick = (e) => { e.stopPropagation(); showMapPopup(e, 'garbage', g); };
+      container.appendChild(el);
+    });
+  }
+
+  if (mapFilters.has('dustbin')) {
+    DB.dustbins.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'map-marker';
+      el.style.left = d.x + '%'; el.style.top = d.y + '%';
+      el.innerHTML = `<span class="map-marker-icon" style="font-size:18px;filter:drop-shadow(0 0 5px rgba(0,200,255,0.7))">🪣</span>`;
+      el.onclick = (e) => { e.stopPropagation(); showMapPopup(e, 'dustbin', d); };
+      container.appendChild(el);
+    });
+  }
+
+  if (mapFilters.has('restricted')) {
+    DB.restrictedZones.forEach(r => {
+      const el = document.createElement('div');
+      el.className = 'map-marker restricted';
+      el.style.left = r.x + '%'; el.style.top = r.y + '%';
+      el.innerHTML = `<span class="map-marker-icon">🚫</span>`;
+      el.onclick = (e) => { e.stopPropagation(); showMapPopup(e, 'restricted', r); };
+      container.appendChild(el);
+    });
+  }
+
+  if (mapFilters.has('clean')) {
+    DB.cleanedZones.forEach(c => {
+      const el = document.createElement('div');
+      el.className = 'map-marker';
+      el.style.left = c.x + '%'; el.style.top = c.y + '%';
+      el.innerHTML = `<span class="map-marker-icon" style="font-size:18px;filter:drop-shadow(0 0 6px rgba(0,255,136,0.9))">✅</span>`;
+      el.onclick = (e) => { e.stopPropagation(); showMapPopup(e, 'clean', c); };
+      container.appendChild(el);
+    });
+  }
+
+  document.getElementById('map-timestamp').textContent = 'Last updated: ' + new Date().toLocaleTimeString();
+}
+
+function showMapPopup(e, type, data) {
+  const popup = document.getElementById('map-popup');
+  const title = document.getElementById('popup-title');
+  const content = document.getElementById('popup-content');
+  
+  popup.style.display = 'block';
+  let html = '';
+  
+  if (type === 'truck') {
+    title.textContent = `🚛 ${data.name}`;
+    const statusColors = { moving: 'badge-blue', cleaning: 'badge-green', assigned: 'badge-yellow', completed: 'badge-green' };
+    html = `
+      <div class="popup-row"><span class="popup-key">ID</span><span class="popup-val">${data.id}</span></div>
+      <div class="popup-row"><span class="popup-key">Route</span><span class="popup-val">${data.route}</span></div>
+      <div class="popup-row"><span class="popup-key">Status</span><span class="popup-val"><span class="badge ${statusColors[data.status]}">${data.status.toUpperCase()}</span></span></div>
+      <div class="popup-row"><span class="popup-key">Driver</span><span class="popup-val">${data.driver}</span></div>
+      <div class="popup-row"><span class="popup-key">Speed</span><span class="popup-val">${data.speed} km/h</span></div>
+      <div class="popup-row"><span class="popup-key">Load</span><span class="popup-val">${data.collected}/${data.capacity} tons</span></div>
+    `;
+  } else if (type === 'garbage') {
+    title.textContent = `🗑️ ${data.zone}`;
+    const lvlColor = data.level > 80 ? '#ff3366' : data.level > 50 ? '#ffcc00' : '#00ff88';
+    html = `
+      <div class="popup-row"><span class="popup-key">Zone</span><span class="popup-val">${data.zone}</span></div>
+      <div class="popup-row"><span class="popup-key">Level</span><span class="popup-val" style="color:${lvlColor};font-weight:800">${data.level}%</span></div>
+      <div class="popup-row"><span class="popup-key">Status</span><span class="popup-val">${data.type.toUpperCase()}</span></div>
+      <div class="popup-row"><span class="popup-key">Reported</span><span class="popup-val">${data.time}</span></div>
+      ${data.level > 80 ? '<div style="margin-top:8px;padding:6px;background:rgba(255,51,102,0.1);border-radius:4px;font-size:10px;color:var(--neon-red);">⚠️ Police alert threshold exceeded</div>' : ''}
+    `;
+  } else if (type === 'dustbin') {
+    title.textContent = `🪣 Dustbin`;
+    html = `<div class="popup-row"><span class="popup-key">ID</span><span class="popup-val">${data.id}</span></div>
+            <div class="popup-row"><span class="popup-key">Area</span><span class="popup-val">${data.area}</span></div>
+            <div class="popup-row"><span class="popup-key">Status</span><span class="popup-val" style="color:var(--neon-green)">Operational</span></div>`;
+  } else if (type === 'restricted') {
+    title.textContent = `🚫 ${data.name}`;
+    html = `<div class="popup-row"><span class="popup-key">Zone</span><span class="popup-val">${data.name}</span></div>
+            <div class="popup-row"><span class="popup-key">Status</span><span class="popup-val" style="color:${data.status==='violated'?'var(--neon-red)':'var(--neon-green)'}">${data.status.toUpperCase()}</span></div>
+            <div class="popup-row"><span class="popup-key">Violations</span><span class="popup-val">${data.violations} today</span></div>`;
+  } else if (type === 'clean') {
+    title.textContent = `✅ ${data.name}`;
+    html = `<div class="popup-row"><span class="popup-key">Zone</span><span class="popup-val">${data.name}</span></div>
+            <div class="popup-row"><span class="popup-key">Status</span><span class="popup-val" style="color:var(--neon-green)">CLEANED ✅</span></div>`;
+  }
+  
+  content.innerHTML = html;
+  
+  // Position popup
+  const canvas = document.getElementById('map-canvas');
+  const rect = canvas.getBoundingClientRect();
+  let px = e.clientX - rect.left + 10;
+  let py = e.clientY - rect.top + 10;
+  if (px + 200 > canvas.offsetWidth) px -= 220;
+  if (py + 200 > canvas.offsetHeight) py -= 180;
+  popup.style.left = px + 'px';
+  popup.style.top = py + 'px';
+  popup.classList.add('active');
+}
+
+function closePopup() {
+  document.getElementById('map-popup').classList.remove('active');
+  document.getElementById('map-popup').style.display = 'none';
+}
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#map-popup') && !e.target.closest('.map-marker')) closePopup();
+});
+
+/* ============================================================
+   TRUCKS RENDER
+   ============================================================ */
+const statusConfig = {
+  moving:    { label: '🔵 Moving',    color: 'blue',   badge: 'badge-blue'   },
+  cleaning:  { label: '🟢 Cleaning',  color: 'green',  badge: 'badge-green'  },
+  assigned:  { label: '🟡 Assigned',  color: 'yellow', badge: 'badge-yellow' },
+  completed: { label: '✅ Completed', color: 'green',  badge: 'badge-green'  },
+};
+
+function renderTrucks() {
+  const grid = document.getElementById('trucks-grid');
+  if (!grid) return;
+  grid.innerHTML = DB.trucks.map(t => {
+    const s = statusConfig[t.status];
+    const fillColor = { moving:'blue', cleaning:'green', assigned:'yellow', completed:'green' }[t.status];
+    const loadPct = Math.round((t.collected / t.capacity) * 100);
+    return `
+    <div class="truck-card ${t.status}">
+      <div class="truck-header">
+        <div>
+          <div class="truck-id">🚛 ${t.id}</div>
+          <div class="truck-route">${t.route}</div>
+        </div>
+        <span class="badge ${s.badge}">${s.label}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">👨 ${t.driver} · 📍 ${t.area}</div>
+      <div class="truck-progress-wrap">
+        <div class="progress-header"><span>Route Progress</span><span>${t.progress}%</span></div>
+        <div class="progress-bar"><div class="progress-fill ${fillColor}" style="width:${t.progress}%"></div></div>
+      </div>
+      <div class="truck-progress-wrap">
+        <div class="progress-header"><span>Load Capacity</span><span>${t.collected}/${t.capacity}t</span></div>
+        <div class="progress-bar"><div class="progress-fill ${loadPct > 80 ? 'red' : 'blue'}" style="width:${loadPct}%"></div></div>
+      </div>
+      <div class="truck-stats">
+        <div class="truck-stat"><div class="truck-stat-val">${t.speed}</div><div class="truck-stat-key">km/h</div></div>
+        <div class="truck-stat"><div class="truck-stat-val">${t.progress}%</div><div class="truck-stat-key">Done</div></div>
+        <div class="truck-stat"><div class="truck-stat-val">${t.collected}t</div><div class="truck-stat-key">Collected</div></div>
+      </div>
+      <div class="flex gap-3 mt-4">
+        <button class="btn btn-blue btn-sm" style="flex:1" onclick="trackTruck('${t.id}')">📍 Track</button>
+        <button class="btn btn-ghost btn-sm" style="flex:1" onclick="dispatchTruck('${t.id}')">📡 Dispatch</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Truck stats row
+  const statsRow = document.getElementById('truck-stats-row');
+  if (statsRow) {
+    const counts = { moving: 0, cleaning: 0, assigned: 0, completed: 0 };
+    DB.trucks.forEach(t => counts[t.status]++);
+    statsRow.innerHTML = `
+      <div class="stat-card blue"><div class="stat-emoji">🔵</div><div class="stat-value">${counts.moving}</div><div class="stat-label">Moving</div></div>
+      <div class="stat-card green"><div class="stat-emoji">🟢</div><div class="stat-value">${counts.cleaning}</div><div class="stat-label">Cleaning</div></div>
+      <div class="stat-card yellow"><div class="stat-emoji">🟡</div><div class="stat-value">${counts.assigned}</div><div class="stat-label">Assigned</div></div>
+      <div class="stat-card green"><div class="stat-emoji">✅</div><div class="stat-value">${counts.completed}</div><div class="stat-label">Completed</div></div>
+    `;
+  }
+}
+
+function trackTruck(id) {
+  showSection('map');
+  showNotification('📍', 'Truck Tracking', `Now tracking ${id} on Smart Map`, 'info');
+}
+function dispatchTruck(id) { showNotification('📡', 'Dispatch', `${id} dispatched to nearest garbage point`, 'info'); }
+function dispatchAllTrucks() { showNotification('🚛', 'All Trucks Dispatched', 'All 8 trucks assigned to optimal routes', 'info'); }
+
+/* ============================================================
+   SCHEDULE RENDER
+   ============================================================ */
+function renderSchedule() {
+  const grid = document.getElementById('schedule-grid');
+  if (!grid) return;
+  grid.innerHTML = DB.schedules.map(s => {
+    const statusBadge = { active: 'badge-green', upcoming: 'badge-yellow', completed: 'badge-blue' }[s.status];
+    const statusLabel = { active: '🟢 Active Now', upcoming: '🟡 Upcoming', completed: '🔵 Completed' }[s.status];
+    return `
+    <div class="schedule-card">
+      <div class="schedule-area">📍 ${s.area} <span class="badge ${statusBadge}" style="margin-left:auto">${statusLabel}</span></div>
+      <div class="schedule-row">
+        <span class="schedule-type">🧹 Sweeper</span>
+        <span class="schedule-time">${s.sweeper}</span>
+        <span class="schedule-countdown">${formatCountdown(s.nextSweeper)}</span>
+      </div>
+      <div class="schedule-row">
+        <span class="schedule-type">🚛 Truck</span>
+        <span class="schedule-time">${s.truck}</span>
+        <span class="schedule-countdown">${formatCountdown(s.nextTruck)}</span>
+      </div>
+      <div class="mt-4 flex gap-3">
+        <button class="btn btn-ghost btn-sm" onclick="showNotification('⏰','Schedule','Reminder set for ${s.area}','info')">⏰ Remind</button>
+        <button class="btn btn-ghost btn-sm" onclick="showNotification('📡','Dispatch','Truck dispatched to ${s.area}','info')">🚛 Dispatch</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function formatCountdown(minutes) {
+  if (minutes <= 0) return '🟢 NOW';
+  if (minutes < 60) return `in ${minutes}m`;
+  const h = Math.floor(minutes / 60); const m = minutes % 60;
+  return `in ${h}h ${m}m`;
+}
+
+/* ============================================================
+   GARBAGE LEVELS
+   ============================================================ */
+function renderGarbageLevels() {
+  const list = document.getElementById('garbage-levels-list');
+  if (!list) return;
+  list.innerHTML = DB.garbagePoints.map(g => {
+    const cls = g.level > 80 ? 'level-critical' : g.level > 50 ? 'level-moderate' : 'level-clean';
+    const fillCls = g.level > 80 ? 'red' : g.level > 50 ? 'yellow' : 'green';
+    return `
+    <div class="level-indicator">
+      <div class="level-percentage ${cls}">${g.level}%</div>
+      <div class="level-info">
+        <div class="level-name">${g.zone}</div>
+        <div class="level-location">🕐 ${g.time}</div>
+      </div>
+      <div class="level-bar-wrap">
+        <div class="progress-bar"><div class="progress-fill ${fillCls}" style="width:${g.level}%"></div></div>
+      </div>
+      ${g.level > 80 ? '<span class="badge badge-red">🚨 CRITICAL</span>' : ''}
+    </div>`;
+  }).join('');
+}
+
+/* ============================================================
+   REPORT HISTORY
+   ============================================================ */
+function renderRecentReports() {
+  const list = document.getElementById('recent-reports-list');
+  if (!list) return;
+  list.innerHTML = DB.reports.slice(0, 5).map(r => {
+    const sev = { high: 'badge-red', medium: 'badge-yellow', low: 'badge-green' }[r.severity];
+    const stat = { pending: 'badge-yellow', assigned: 'badge-blue', resolved: 'badge-green' }[r.status];
+    return `<div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;gap:12px;align-items:center">
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:600">${r.location}</div>
+        <div style="font-size:11px;color:var(--text-dim)">${r.type} · ${r.time}</div>
+      </div>
+      <span class="badge ${sev}">${r.severity}</span>
+      <span class="badge ${stat}">${r.status}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderReportHistory() {
+  const tbody = document.getElementById('history-tbody');
+  if (!tbody) return;
+  tbody.innerHTML = DB.reports.map(r => {
+    const sev = { high: 'badge-red', medium: 'badge-yellow', low: 'badge-green' }[r.severity];
+    const stat = { pending: 'badge-yellow', assigned: 'badge-blue', resolved: 'badge-green' }[r.status];
+    return `<tr class="rh-row">
+      <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--neon-blue)">${r.id}</td>
+      <td>${r.location}</td>
+      <td>${r.type}</td>
+      <td><span class="badge ${sev}">${r.severity}</span></td>
+      <td><span class="badge ${stat}">${r.status}</span></td>
+      <td style="color:var(--text-secondary)">${r.truck}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-dim)">${r.time}</td>
+      <td>
+        <button class="btn btn-sm btn-ghost" onclick="showNotification('📋','Report','Viewing ${r.id}','info')">👁️</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function filterHistory() {
+  renderReportHistory();
+}
+
+/* ============================================================
+   VIOLATIONS
+   ============================================================ */
+function renderViolations() {
+  const grid = document.getElementById('violations-grid');
+  if (!grid) return;
+  grid.innerHTML = DB.violations.map(v => `
+    <div class="violation-card ${v.status}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--neon-red)">${v.id}</span>
+        <span class="badge ${v.status==='critical'?'badge-red':'badge-yellow'}">${v.status.toUpperCase()}</span>
+      </div>
+      <div style="font-size:14px;font-weight:600;margin-bottom:4px">📍 ${v.location}</div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px">Zone: ${v.zone} · Reported: ${v.reported}</div>
+      <div class="progress-bar mb-4"><div class="progress-fill ${v.level>80?'red':'yellow'}" style="width:${v.level}%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px">
+        <span>Level: <strong style="color:${v.level>80?'var(--neon-red)':'var(--neon-yellow)'}">${v.level}%</strong></span>
+        <span>${v.policeAlert ? '<span class="badge badge-red">🚓 Alerted</span>' : '<span class="badge badge-yellow">⏳ Pending</span>'}</span>
+      </div>
+      ${!v.policeAlert ? `<button class="btn btn-red btn-sm" style="width:100%" onclick="sendPoliceAlert()">🚓 Report to Police</button>` : `<button class="btn btn-ghost btn-sm" style="width:100%;opacity:0.5" disabled>✅ Police Notified</button>`}
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   POLICE LOG
+   ============================================================ */
+function renderPoliceLog() {
+  const log = document.getElementById('police-reports-log');
+  if (!log) return;
+  log.innerHTML = DB.policeReports.map(p => `
+    <div style="padding:14px;background:rgba(255,51,102,0.06);border:1px solid rgba(255,51,102,0.15);border-radius:8px;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--neon-red)">${p.id}</span>
+        <span class="badge ${p.status==='dispatched'?'badge-blue':p.status==='in-progress'?'badge-yellow':'badge-green'}">${p.status}</span>
+      </div>
+      <div style="font-size:13px;font-weight:600">📍 ${p.location}</div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:4px">
+        Level: <strong style="color:var(--neon-red)">${p.level}%</strong> · Officer: ${p.officer} · ${p.time}
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   RESTRICTION ZONES
+   ============================================================ */
+function renderRestrictionZones() {
+  const list = document.getElementById('restriction-zones-list');
+  if (!list) return;
+  const zonesData = [
+    { name: 'Civil Hospital Entrance', type: 'Level-1 No-Dump', status: 'violated', camera: true, violations: 3, penalty: 'Rs. 50,000' },
+    { name: 'High Court Complex', type: 'Government Zone', status: 'clear', camera: true, violations: 0, penalty: 'Rs. 75,000' },
+    { name: 'Lahore Airport Road', type: 'Airport Security', status: 'violated', camera: true, violations: 1, penalty: 'Rs. 100,000' },
+    { name: 'Allama Iqbal Park', type: 'Green Heritage Zone', status: 'clear', camera: false, violations: 0, penalty: 'Rs. 25,000' },
+    { name: 'Punjab Assembly', type: 'Govt. Premises', status: 'monitoring', camera: true, violations: 0, penalty: 'Rs. 100,000' },
+  ];
+  list.innerHTML = zonesData.map(z => `
+    <div class="zone-item ${z.status==='violated'?'danger':''}">
+      <div class="zone-indicator" style="background:${z.status==='violated'?'var(--neon-red)':z.status==='monitoring'?'var(--neon-yellow)':'var(--neon-green)'}"></div>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:600">🚫 ${z.name}</div>
+        <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">${z.type} · ${z.camera?'📷 Camera Active':'📷 No Camera'}</div>
+      </div>
+      <div style="text-align:right">
+        <div><span class="badge ${z.status==='violated'?'badge-red':z.status==='monitoring'?'badge-yellow':'badge-green'}">${z.status.toUpperCase()}</span></div>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:4px">${z.violations} violations · Fine: ${z.penalty}</div>
+      </div>
+      ${z.status==='violated'?`<button class="btn btn-red btn-sm" onclick="sendPoliceAlert()">🚓 Alert</button>`:`<button class="btn btn-ghost btn-sm" onclick="showNotification('👁️','Monitor','Zone under active monitoring','info')">👁️ Monitor</button>`}
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   ZONE SCORES
+   ============================================================ */
+function renderZoneScores() {
+  const list = document.getElementById('zone-scores-list');
+  if (!list) return;
+  list.innerHTML = DB.zoneScores.map(z => `
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+      <div style="min-width:100px;font-size:13px;font-weight:600">📍 ${z.zone}</div>
+      <div style="flex:1">
+        <div class="progress-bar"><div class="progress-fill ${z.score>75?'green':z.score>55?'yellow':'red'}" style="width:${z.score}%"></div></div>
+      </div>
+      <div style="min-width:44px;text-align:right;font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:${z.score>75?'var(--neon-green)':z.score>55?'var(--neon-yellow)':'var(--neon-red)'}">${z.score}</div>
+      <div style="font-size:11px;color:${z.trend.startsWith('+')?'var(--neon-green)':'var(--neon-red)'}">${z.trend}</div>
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   ROUTE EFFICIENCY
+   ============================================================ */
+function renderRouteEfficiency() {
+  const list = document.getElementById('route-efficiency-list');
+  if (!list) return;
+  const routes = [
+    { name: 'Route Alpha', trucks: 'TRK-001', distance: '18km', efficiency: 87, saved: '3.2km' },
+    { name: 'Route Beta', trucks: 'TRK-002', distance: '14km', efficiency: 92, saved: '2.8km' },
+    { name: 'Route Gamma', trucks: 'TRK-003', distance: '22km', efficiency: 74, saved: '5.1km' },
+    { name: 'Route Delta', trucks: 'TRK-004,005', distance: '31km', efficiency: 81, saved: '4.4km' },
+  ];
+  list.innerHTML = routes.map(r => `
+    <div style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+        <span style="font-size:13px;font-weight:600">${r.name}</span>
+        <span style="font-size:11px;color:var(--text-dim)">${r.trucks} · ${r.distance} · saved ${r.saved}</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill ${r.efficiency>85?'green':r.efficiency>70?'yellow':'red'}" style="width:${r.efficiency}%"></div></div>
+      <div style="text-align:right;font-size:11px;color:var(--text-secondary);margin-top:4px">${r.efficiency}% efficient</div>
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   AI RECOMMENDATIONS
+   ============================================================ */
+function renderAIRecommendations() {
+  const container = document.getElementById('ai-recommendations');
+  if (!container) return;
+  const recs = [
+    { icon: '🤖', title: 'Priority Alert', msg: 'Thokar Niaz Baig (95%) requires immediate truck dispatch. ETA: 12 mins.', type: 'red' },
+    { icon: '📊', title: 'Trend Analysis', msg: 'DHA Phase 5 garbage levels rising 15% daily. Increase collection frequency.', type: 'yellow' },
+    { icon: '♻️', title: 'Efficiency Tip', msg: 'Township zone recycling rate improved by 8% this week. Continue program.', type: 'green' },
+    { icon: '🚛', title: 'Route Suggestion', msg: 'Merge TRK-004 and TRK-007 routes in Gulberg to reduce fuel cost by 22%.', type: 'blue' },
+    { icon: '⚠️', title: 'Violation Risk', msg: 'Liberty Market shows pattern of late-night illegal dumping. Deploy camera.', type: 'yellow' },
+    { icon: '✅', title: 'Achievement', msg: 'Model Town Zone A achieved 7 consecutive clean days. Recommend reward.', type: 'green' },
+  ];
+  container.innerHTML = recs.map(r => `
+    <div style="background:rgba(0,0,0,0.2);border:1px solid ${r.type==='red'?'rgba(255,51,102,0.2)':r.type==='yellow'?'rgba(255,204,0,0.2)':r.type==='green'?'rgba(0,255,136,0.2)':'rgba(0,200,255,0.2)'};border-radius:8px;padding:14px">
+      <div style="font-size:20px;margin-bottom:6px">${r.icon}</div>
+      <div style="font-size:13px;font-weight:700;color:${r.type==='red'?'var(--neon-red)':r.type==='yellow'?'var(--neon-yellow)':r.type==='green'?'var(--neon-green)':'var(--neon-blue)'};margin-bottom:6px">${r.title}</div>
+      <div style="font-size:12px;color:var(--text-secondary);line-height:1.5">${r.msg}</div>
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   DASHBOARD LIVE FEEDS
+   ============================================================ */
+function renderDashboardAlerts() {
+  const list = document.getElementById('dashboard-alerts-list');
+  if (!list) return;
+  const alerts = [
+    { icon: '🚨', msg: 'Garbage overflow at Thokar (95%)', time: '2min ago', type: 'alert' },
+    { icon: '🚓', msg: 'Police notified: Civil Hospital Gate', time: '5min ago', type: 'alert' },
+    { icon: '🚛', msg: 'TRK-001 arrived at Model Town', time: '8min ago', type: 'info' },
+    { icon: '🧹', msg: 'Cleaning started: Gulberg III', time: '12min ago', type: 'info' },
+    { icon: '⚠️', msg: 'Violation detected: Airport Road', time: '18min ago', type: 'warning' },
+    { icon: '✅', msg: 'Zone cleared: Model Town Park', time: '25min ago', type: 'success' },
+  ];
+  list.innerHTML = alerts.map(a => `
+    <div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+      <span style="font-size:18px">${a.icon}</span>
+      <div style="flex:1"><div style="font-size:12px;color:var(--text-primary)">${a.msg}</div></div>
+      <div style="font-size:10px;color:var(--text-dim);white-space:nowrap">${a.time}</div>
+    </div>
+  `).join('');
+}
+
+function renderDashboardTruckFeed() {
+  const feed = document.getElementById('dashboard-trucks-feed');
+  if (!feed) return;
+  feed.innerHTML = DB.trucks.map(t => {
+    const s = statusConfig[t.status];
+    return `<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+      <span>🚛</span>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600">${t.id}</div><div style="font-size:11px;color:var(--text-dim)">${t.route}</div></div>
+      <span class="badge ${s.badge}">${s.label}</span>
+    </div>`;
+  }).join('');
+}
+
+/* ============================================================
+   ADMIN LOG
+   ============================================================ */
+function renderAdminLog() {
+  const log = document.getElementById('admin-activity-log');
+  if (!log) return;
+  const entries = [
+    '[01:08:35] SYSTEM  → Real-time engine started. 8 trucks connected.',
+    '[01:06:12] POLICE  → Auto-alert sent: Civil Hospital Gate (92%)',
+    '[01:04:47] TRUCK   → TRK-001 dispatched to Model Town Block C',
+    '[01:02:30] ALERT   → Thokar Niaz Baig garbage level: 95% CRITICAL',
+    '[01:01:05] SYSTEM  → New violation logged: VIO-312',
+    '[00:58:44] TRUCK   → TRK-005 route completed. 4.0t collected.',
+    '[00:56:22] REPORT  → RPT-4521 received and assigned to TRK-001',
+    '[00:50:10] ZONE    → Gulberg Phase 1 marked as CLEANED',
+    '[00:47:33] POLICE  → POL-088 in progress: ASI Jameel dispatched',
+    '[00:44:18] SYSTEM  → Schedule sync: 6 zones updated',
+  ];
+  log.innerHTML = entries.map(e => `<div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.03);color:var(--text-secondary)">${e}</div>`).join('');
+}
+
+/* ============================================================
+   CHARTS
+   ============================================================ */
+function initCharts() {
+  Chart.defaults.color = '#7eb8d4';
+  Chart.defaults.borderColor = 'rgba(0,200,255,0.08)';
+
+  const chartOpts = {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: 'rgba(0,200,255,0.05)' }, ticks: { color: '#3a6080' } },
+      y: { grid: { color: 'rgba(0,200,255,0.05)' }, ticks: { color: '#3a6080' } }
+    }
+  };
+
+  // Collection chart
+  const collCtx = document.getElementById('chart-collection');
+  if (collCtx) new Chart(collCtx, {
+    type: 'bar',
+    data: {
+      labels: ['00','02','04','06','08','10','12','14','16','18','20','22'],
+      datasets: [{
+        label: 'Collections',
+        data: [2,1,0,5,12,18,14,11,16,13,10,8],
+        backgroundColor: 'rgba(0,255,136,0.3)',
+        borderColor: '#00ff88', borderWidth: 2, borderRadius: 4,
+      }]
+    },
+    options: { ...chartOpts, plugins: { legend: { display: false } } }
+  });
+
+  // Zones chart
+  const zoneCtx = document.getElementById('chart-zones');
+  if (zoneCtx) new Chart(zoneCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Clean', 'Moderate', 'Critical'],
+      datasets: [{ data: [18, 16, 13], backgroundColor: ['rgba(0,255,136,0.7)', 'rgba(255,204,0,0.7)', 'rgba(255,51,102,0.7)'], borderWidth: 0 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: true, position: 'bottom', labels: { color: '#7eb8d4', padding: 16 } } },
+      cutout: '65%'
+    }
+  });
+
+  // Trend
+  const trendCtx = document.getElementById('chart-trend');
+  if (trendCtx) new Chart(trendCtx, {
+    type: 'line',
+    data: {
+      labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+      datasets: [
+        { label: 'Critical', data: [8,10,7,13,9,11,7], borderColor: '#ff3366', tension: 0.4, fill: false, borderWidth: 2 },
+        { label: 'Moderate', data: [12,14,11,16,13,15,9], borderColor: '#ffcc00', tension: 0.4, fill: false, borderWidth: 2 },
+        { label: 'Clean', data: [18,16,20,15,20,17,18], borderColor: '#00ff88', tension: 0.4, fill: false, borderWidth: 2 },
+      ]
+    },
+    options: { ...chartOpts, plugins: { legend: { display: true, labels: { color: '#7eb8d4' } } } }
+  });
+
+  // Violations
+  const vioCtx = document.getElementById('chart-violations');
+  if (vioCtx) new Chart(vioCtx, {
+    type: 'bar',
+    data: {
+      labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+      datasets: [
+        { label: 'Critical', data: [3,5,2,7,4,6,2], backgroundColor: 'rgba(255,51,102,0.5)', borderRadius: 4 },
+        { label: 'Warning', data: [4,3,5,4,5,3,4], backgroundColor: 'rgba(255,204,0,0.5)', borderRadius: 4 },
+      ]
+    },
+    options: { ...chartOpts, plugins: { legend: { display: true, labels: { color: '#7eb8d4' } } } }
+  });
+
+  // Composting
+  const compCtx = document.getElementById('chart-composting');
+  if (compCtx) new Chart(compCtx, {
+    type: 'line',
+    data: {
+      labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+      datasets: [{
+        data: [180,200,220,235,240,255],
+        borderColor: '#00ff88', backgroundColor: 'rgba(0,255,136,0.1)',
+        tension: 0.4, fill: true, borderWidth: 2,
+      }]
+    },
+    options: { ...chartOpts }
+  });
+
+  // Awareness
+  const awCtx = document.getElementById('chart-awareness');
+  if (awCtx) new Chart(awCtx, {
+    type: 'bar',
+    data: {
+      labels: ['Segregation', 'Composting', 'No Dumping', 'Water Safety', 'Plant Trees', 'Report & Earn'],
+      datasets: [{
+        data: [72, 58, 85, 63, 44, 91],
+        backgroundColor: ['rgba(0,255,136,0.5)','rgba(0,200,255,0.5)','rgba(255,51,102,0.5)','rgba(168,85,247,0.5)','rgba(0,255,136,0.5)','rgba(255,204,0,0.5)'],
+        borderRadius: 6
+      }]
+    },
+    options: { ...chartOpts }
+  });
+
+  // Score trend
+  const stCtx = document.getElementById('chart-score-trend');
+  if (stCtx) new Chart(stCtx, {
+    type: 'line',
+    data: {
+      labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+      datasets: [{
+        label: 'City Score',
+        data: [55,58,60,63,65,64,67,70,69,72,70,73],
+        borderColor: '#00ff88', backgroundColor: 'rgba(0,255,136,0.08)',
+        tension: 0.4, fill: true, borderWidth: 2, pointBackgroundColor: '#00ff88'
+      }]
+    },
+    options: { ...chartOpts, plugins: { legend: { display: false } } }
+  });
+
+  // Admin ops
+  const adminOpsCtx = document.getElementById('chart-admin-ops');
+  if (adminOpsCtx) new Chart(adminOpsCtx, {
+    type: 'line',
+    data: {
+      labels: ['00:00','04:00','08:00','12:00','16:00','20:00','Now'],
+      datasets: [
+        { label: 'Reports', data: [5,3,28,42,38,30,15], borderColor: '#00c8ff', tension: 0.4 },
+        { label: 'Resolved', data: [4,2,24,36,30,26,12], borderColor: '#00ff88', tension: 0.4 },
+      ]
+    },
+    options: { ...chartOpts, plugins: { legend: { display: true, labels: { color: '#7eb8d4' } } } }
+  });
+
+  // Admin heatmap (bar as proxy)
+  const adminHeatCtx = document.getElementById('chart-admin-heat');
+  if (adminHeatCtx) new Chart(adminHeatCtx, {
+    type: 'bar',
+    data: {
+      labels: ['Model Town', 'Gulberg', 'DHA', 'Johar', 'Township', 'Faisal'],
+      datasets: [{
+        label: 'Cleanliness Score',
+        data: [78, 85, 62, 73, 58, 80],
+        backgroundColor: [
+          'rgba(0,255,136,0.6)','rgba(0,255,136,0.8)','rgba(255,51,102,0.6)',
+          'rgba(255,204,0,0.6)','rgba(255,51,102,0.5)','rgba(0,200,255,0.6)'
+        ],
+        borderRadius: 6
+      }]
+    },
+    options: { ...chartOpts }
+  });
+}
+
+/* ============================================================
+   SCORE RING ANIMATION
+   ============================================================ */
+function animateScoreRing() {
+  const ring = document.getElementById('score-ring-path');
+  if (!ring) return;
+  const score = 70; const circumference = 452;
+  const offset = circumference - (score / 100) * circumference;
+  setTimeout(() => { ring.style.strokeDashoffset = offset; }, 200);
+}
+
+/* ============================================================
+   REAL-TIME ENGINE
+   ============================================================ */
+function startRealTimeEngine() {
+  // Truck movement
+  setInterval(moveTrucks, 2000);
+  // Stat fluctuation
+  setInterval(updateStats, 5000);
+  // Random notifications
+  setInterval(randomNotification, 12000);
+  // Live marker refresh
+  setInterval(() => {
+    if (document.getElementById('section-map').classList.contains('active')) {
+      refreshMapMarkers();
+    }
+  }, 3000);
+}
+
+function moveTrucks() {
+  DB.trucks.forEach(t => {
+    if (t.status === 'moving') {
+      t.x += (Math.random() - 0.5) * 3;
+      t.y += (Math.random() - 0.5) * 3;
+      t.x = Math.max(5, Math.min(95, t.x));
+      t.y = Math.max(5, Math.min(95, t.y));
+      t.progress = Math.min(100, t.progress + Math.random() * 2);
+      t.collected = Math.min(t.capacity, t.collected + Math.random() * 0.1);
+    }
+  });
+  // Update dashboard truck feed
+  renderDashboardTruckFeed();
+}
+
+function refreshMapMarkers() {
+  moveTrucks();
+  renderMapMarkers();
+}
+
+function updateStats() {
+  const truckEl = document.getElementById('stat-trucks');
+  const garbageEl = document.getElementById('stat-garbage');
+  const cleanEl = document.getElementById('stat-clean');
+  const violEl = document.getElementById('stat-violations');
+
+  if (garbageEl) {
+    const cur = parseInt(garbageEl.textContent);
+    garbageEl.textContent = Math.max(40, cur + Math.floor(Math.random() * 3 - 1));
+  }
+  if (cleanEl) {
+    const cur = parseInt(cleanEl.textContent);
+    cleanEl.textContent = Math.min(24, cur + Math.floor(Math.random() * 2));
+  }
+}
+
+const notifQueue = [
+  { icon: '🚛', title: 'Truck Nearby', msg: 'TRK-003 is 0.8km from your area', type: 'info' },
+  { icon: '🧹', title: 'Cleaning Started', msg: 'Sweeping commenced in Gulberg III', type: 'info' },
+  { icon: '🚨', title: 'Violation Detected', msg: 'Illegal dump spotted at Liberty Market', type: 'alert' },
+  { icon: '✅', title: 'Zone Cleared', msg: 'Johar Town D-Block marked as clean', type: 'info' },
+  { icon: '🚓', title: 'Police Dispatched', msg: 'Officers en-route to Airport Road', type: 'alert' },
+  { icon: '⚠️', title: 'Level Rising', msg: 'DHA Phase 5 garbage at 88% — truck needed', type: 'warning' },
+];
+let notifIdx = 0;
+
+function randomNotification() {
+  const n = notifQueue[notifIdx % notifQueue.length]; notifIdx++;
+  showNotification(n.icon, n.title, n.msg, n.type);
+  // Update badge
+  const count = document.getElementById('notif-count');
+  if (count) count.textContent = Math.min(9, parseInt(count.textContent) + 1);
+}
+
+/* ============================================================
+   NOTIFICATIONS
+   ============================================================ */
+function showNotification(icon, title, msg, type = 'info') {
+  const panel = document.getElementById('notifications-panel');
+  const el = document.createElement('div');
+  el.className = `notification ${type}`;
+  el.innerHTML = `
+    <span class="notif-icon">${icon}</span>
+    <div class="notif-content">
+      <div class="notif-title">${title}</div>
+      <div class="notif-msg">${msg}</div>
+      <div class="notif-time">${new Date().toLocaleTimeString()}</div>
+    </div>
+    <button onclick="this.parentElement.remove()" style="background:none;border:none;cursor:pointer;color:var(--text-dim);font-size:14px;margin-left:4px">✕</button>
+  `;
+  panel.appendChild(el);
+  if (panel.children.length > 4) panel.children[0].remove();
+  setTimeout(() => { el.style.opacity='0'; el.style.transform='translateX(100px)'; el.style.transition='all 0.4s'; setTimeout(()=>el.remove(), 400); }, 5000);
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function submitReport() {
+  const loc = document.getElementById('rpt-location').value;
+  if (!loc) { showNotification('⚠️','Missing Info','Please enter a location first','warning'); return; }
+  const id = 'RPT-' + (4522 + Math.floor(Math.random() * 10));
+  DB.reports.unshift({ id, location: loc, type: document.getElementById('rpt-type').value, severity: 'medium', status: 'pending', truck: '—', time: 'Just now' });
+  renderRecentReports(); renderReportHistory();
+  showNotification('📸','Report Submitted', `${id} filed. Truck will be dispatched shortly.`, 'info');
+  document.getElementById('rpt-location').value = '';
+  document.getElementById('rpt-desc').value = '';
+}
+
+function submitPoliceReport() {
+  showNotification('🚓','Police Notified','Evidence and report sent to law enforcement','alert');
+  sendPoliceAlert();
+}
+
+function sendPoliceAlert() {
+  const id = 'POL-' + (90 + Math.floor(Math.random() * 10));
+  const loc = document.getElementById('pol-loc')?.value || 'Model Town Block C';
+  const level = document.getElementById('pol-level')?.value || '85';
+  DB.policeReports.unshift({ id, location: loc || 'Restricted Zone', level: parseInt(level), status: 'dispatched', time: 'Just now', officer: 'On duty' });
+  renderPoliceLog();
+  showNotification('🚓', 'Police Alert Sent!', `Report ${id} transmitted to law enforcement`, 'alert');
+}
+
+function saveForLater() { showNotification('📁','Evidence Saved','Report saved in local database for review','info'); }
+function addRestriction() { showNotification('🚫','New Zone','Zone addition form opened','info'); }
+function optimizeRoutes() { showNotification('🤖','Optimizing...','AI analyzing traffic patterns and garbage locations...','info'); }
+function triggerEmergency() { showNotification('🚨','EMERGENCY PROTOCOL ACTIVE','All available trucks dispatched. Police notified. HQ alerted.','alert'); }
+
+/* ============================================================
+   AUTO-START ON PAGE LOAD
+   ============================================================ */
+// Splash auto shows. User clicks "LAUNCH SYSTEM" or we can auto-launch after 3s
+setTimeout(() => {
+  if (document.getElementById('splash-screen') && !document.getElementById('splash-screen').classList.contains('fade-out')) {
+    // Auto proceed
+  }
+}, 3000);
+</script>
 </body>
 </html>
